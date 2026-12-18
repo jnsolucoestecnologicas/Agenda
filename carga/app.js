@@ -122,7 +122,7 @@ function prox(e){const H=hist(e.k,3),[lo,hi]=faixa(e),p=pref();
   const W=work(H[0].e);if(!W.length)return{t:'keep',w:e.w,r:lo,h:'Continue daqui',d:''};
   const w=Math.max(...W.map(s=>s.w||0)),top=W.filter(s=>(s.w||0)==w),mn=Math.min(...top.map(s=>s.r||0)),un=UN[e.u],inc=p.step*(/Quad|Post|Glút|Pant/.test(e.g)?2:1);
   if(!w){const r=mn+(e.u=='seg'?5:1);return{t:'up',w:0,r,h:`Busque ${r} ${un}`,d:`Seu mínimo na última vez foi ${mn} ${un}.`}}
-  if(top.length>=Math.min(e.s,W.length)&&mn>=hi)return{t:'up',w:w+inc,r:lo,h:`Suba para ${fmt(w+inc)} kg`,d:`Você fez ${hi} ou mais ${un} em todas as séries com ${fmt(w)} kg.`};
+  if(top.length>=e.s&&mn>=hi)return{t:'up',w:w+inc,r:lo,h:`Suba para ${fmt(w+inc)} kg`,d:`Você fez ${hi} ou mais ${un} em todas as séries com ${fmt(w)} kg.`};
   if(H.length>2&&e1(H[0].e)<=e1(H[2].e)*1.001&&mn<lo){const q=Math.max(p.step,Math.round(w*.9/p.step)*p.step);return{t:'down',w:q,r:hi,h:`Alivie para ${fmt(q)} kg`,d:'Três treinos sem avanço. Recue 10% e volte a subir com mais repetições.'}}
   const r=Math.min(hi,mn+1);return{t:'keep',w,r,h:`Mantenha ${fmt(w)} kg`,d:`Busque ${r} ${un} por série. Ao chegar a ${hi} em todas, a carga sobe.`}}
 /* ---------- ilustrações ---------- */
