@@ -39,3 +39,30 @@ $$;
 revoke all on function public.contas_na_ultima_hora() from public, anon, authenticated;
 grant execute on function public.contas_na_ultima_hora() to service_role;
 revoke all on function public.marca_atualizado() from public, anon, authenticated;
+
+-- Notificação de fim de descanso. Só a função "descanso" (service_role) lê e grava.
+create table public.avisos (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  n bigint not null,
+  fim timestamptz,
+  sub jsonb,
+  titulo text not null default '',
+  corpo text not null default '',
+  som boolean not null default false
+);
+create table public.aviso_chaves (id int primary key check (id = 1), publica text not null, privada jsonb not null, interno text not null);
+alter table public.avisos enable row level security;
+alter table public.aviso_chaves enable row level security;
+revoke all on public.avisos, public.aviso_chaves from public, anon, authenticated;
+grant select, insert, update, delete on public.avisos, public.aviso_chaves to service_role;
+-- O pedido mais novo vence, mesmo que os pedidos cheguem fora de ordem.
+create function public.aviso_grava(p_user uuid, p_n bigint, p_fim timestamptz, p_sub jsonb, p_titulo text, p_corpo text, p_som boolean) returns boolean
+language sql security definer set search_path = '' as $$
+  with g as (
+    insert into public.avisos as a (user_id, n, fim, sub, titulo, corpo, som) values (p_user, p_n, p_fim, p_sub, p_titulo, p_corpo, p_som)
+    on conflict (user_id) do update set n = excluded.n, fim = excluded.fim, sub = excluded.sub, titulo = excluded.titulo, corpo = excluded.corpo, som = excluded.som
+    where a.n < excluded.n returning 1)
+  select exists (select 1 from g);
+$$;
+revoke all on function public.aviso_grava(uuid, bigint, timestamptz, jsonb, text, text, boolean) from public, anon, authenticated;
+grant execute on function public.aviso_grava(uuid, bigint, timestamptz, jsonb, text, text, boolean) to service_role;
