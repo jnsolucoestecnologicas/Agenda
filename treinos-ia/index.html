@@ -94,6 +94,7 @@ dialog.fo{width:calc(100% - 16px);margin-bottom:calc(8px + env(safe-area-inset-b
 pre{font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--pan);border-radius:16px;padding:14px;margin:14px 0;max-height:230px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 .t3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.t3 b{display:block;font-size:27px;line-height:1.1}
 #app>.wrap{padding-top:max(env(safe-area-inset-top,0px),0px)}.lt{padding-top:calc(4px + env(safe-area-inset-top,0px))}#msg{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.tlb{background:var(--pan);border-radius:20px;padding:16px;margin:10px 0 16px}.tlb .sub{margin:6px 0 14px}.tlb .row{gap:8px}
 </style>
 </head>
 <body>
@@ -103,10 +104,10 @@ pre{font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--pan);border-radi
 <div id="dock" hidden></div>
 <dialog id="dlg"><div class="in" id="dl"></div></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="config.js?v=14"></script>
-<script src="exercicios.js?v=14"></script>
-<script src="corpo.js?v=14"></script>
-<script src="app.js?v=14"></script>
+<script src="config.js?v=15"></script>
+<script src="exercicios.js?v=15"></script>
+<script src="corpo.js?v=15"></script>
+<script src="app.js?v=15"></script>
 <script>
 /* versão nova chega a todos os celulares: procura ao abrir e ao voltar para o app, e recarrega sozinho fora do treino */
 if('serviceWorker'in navigator){const sw=navigator.serviceWorker;let nova=false,tinha=!!sw.controller;
