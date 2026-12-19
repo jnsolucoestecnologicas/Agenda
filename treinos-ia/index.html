@@ -83,6 +83,7 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-w
 #ord{position:fixed;inset:0;z-index:8;background:var(--bg);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#ord>.wrap{position:absolute;inset:0 0 auto;padding-top:calc(22px + env(safe-area-inset-top,0px))}#ord>.wrap:last-child{inset:auto 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}.ol{position:absolute;left:max(16px,calc(50vw - 304px));right:max(16px,calc(50vw - 304px))}.or{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:12px;background:var(--pan);border-radius:16px;padding:4px 14px 4px 4px;transition:transform .16s;cursor:grab}.or .th{height:100%;width:auto;aspect-ratio:1;border-radius:12px}.or b{flex:1;font-weight:600;font-size:16px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.or svg{width:22px;height:22px;stroke:var(--sub);stroke-width:2;stroke-linecap:round;flex:none}.or.pg{transition:none;z-index:2;background:#34383e;box-shadow:inset 0 0 0 2px var(--hot),0 10px 26px #000a}
 .sl{grid-template-columns:20px repeat(3,minmax(0,1fr)) 56px 42px 44px;gap:4px;padding-inline:4px}.sl.c{grid-template-columns:20px repeat(3,minmax(0,1fr)) 56px 44px}.sl .ut{grid-column:2/5}.sl .hg{grid-column:5/-1}.sl.hd{padding-block:2px}.sl.h2{margin-top:0}.sl.hd .u,.sl .hg{color:var(--ink);font-weight:600}.ok{width:44px;height:44px}.sl input{font-size:17px}
 .pa{align-self:stretch;display:flex;flex-direction:column;justify-content:center;white-space:nowrap;color:var(--sub);line-height:1.25}.pa b{font-size:17px;font-weight:600}.lb{padding-inline:8px}.lb>h2,.lb>.tra,.lb>.row{padding-inline:6px}.pa .lg{font-size:14px}.pa .lg small{display:none}.pa small{font-size:11px;font-weight:400;margin-left:1px}.pa i{font-style:normal;font-size:14px}.pa.u{color:var(--ink)}@media(max-width:379px){.sl{gap:3px}.pa b{font-size:16px}.pa small{display:none}}
+.art[data-v] img:nth-child(3){opacity:0}.art[data-v].mv img{animation:none;opacity:0}.art[data-v].mv img:nth-child(3){opacity:1}@media(prefers-reduced-motion:reduce){.art[data-v].mv img:nth-child(3){opacity:0}.art[data-v].mv img:first-child{opacity:1}}
 dialog.fo{width:calc(100% - 16px);margin-bottom:calc(8px + env(safe-area-inset-bottom,0px));border-radius:34px;background:#1d1f22}dialog.fo::backdrop{backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}.fo .in{padding:10px 16px 10px}.fo h2,.fo .in>.sub{text-align:center}.fo .in>.sub{margin-top:4px}.gr{width:44px;height:5px;border-radius:3px;background:#ffffff38;margin:0 auto 18px}.it{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;background:#ffffff14;border-radius:24px;padding:10px 14px 10px 10px;margin-top:10px}.fo .in>.sub+.it,.fo h2+.it{margin-top:18px}.it i{width:52px;height:52px;border-radius:17px;background:#ffffff14;display:grid;place-items:center;flex:none}.it i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}.it b{display:block;font-weight:600;font-size:17px}.rx{margin:14px 0 4px;background:#ff5a5a24;color:#ff8d8d}.btn.bad.rx{color:#ff9090}.fo .step,.fo .chips button{background:#ffffff14}.fo .chips [aria-pressed=true]{background:var(--ink)}
 /* evolução */
 .huge{font-size:76px;line-height:.95;letter-spacing:-.045em}.body{background:var(--pan);border-radius:24px;padding:18px 8px;margin-top:14px;height:340px}.ms{columns:2;column-gap:28px;margin-top:14px}.ms div{display:flex;justify-content:space-between;padding:5px 0;break-inside:avoid;border-bottom:1px solid var(--line)}
@@ -101,10 +102,10 @@ pre{font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--pan);border-radi
 <div id="dock" hidden></div>
 <dialog id="dlg"><div class="in" id="dl"></div></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="config.js?v=12"></script>
-<script src="exercicios.js?v=12"></script>
-<script src="corpo.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<script src="config.js?v=13"></script>
+<script src="exercicios.js?v=13"></script>
+<script src="corpo.js?v=13"></script>
+<script src="app.js?v=13"></script>
 <script>
 /* versão nova chega a todos os celulares: procura ao abrir e ao voltar para o app, e recarrega sozinho fora do treino */
 if('serviceWorker'in navigator){const sw=navigator.serviceWorker;let nova=false,tinha=!!sw.controller;
