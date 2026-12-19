@@ -1,6 +1,6 @@
 /* Só mexe nos caches deste app, porque outros apps usam o mesmo endereço.
    Guarda o app no aparelho para abrir sem internet. A cada publicação, mude a versão aqui e nos ?v= do index.html. */
-const V='treinos-6',IMG='treinos-img-4',BASE=['./','index.html','app.js?v=6','exercicios.js?v=6','corpo.js?v=6','config.js?v=6','manifest.webmanifest','icones/192.png'];
+const V='treinos-7',IMG='treinos-img-4',BASE=['./','index.html','app.js?v=7','exercicios.js?v=7','corpo.js?v=7','config.js?v=7','manifest.webmanifest','icones/192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(BASE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^(carga|treinos)-/.test(x)&&x!=V&&x!=IMG).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('message',e=>{if(e.data&&e.data.imgs)e.waitUntil(caches.open(IMG).then(async c=>{for(const u of e.data.imgs){if(!await c.match(u))try{await c.add(u)}catch{return}}}))});
