@@ -34,9 +34,18 @@ async function espera(dono: string, n: number, fim: number) {
   if (falta > 0) await dorme(falta);
   const { data } = await db.from("avisos").update({ fim: null }).eq("user_id", dono).eq("n", n).not("fim", "is", null).select("sub,titulo,corpo,som");
   const a = data?.[0]; if (!a) return;
-  const c = await chaves(), s = a.sub;
-  const r = await fetch(s.endpoint, { method: "POST", redirect: "manual", headers: { Authorization: await vapid(s.endpoint, c.publica, c.privada, CONTATO), "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", TTL: "90", Urgency: "high" }, body: await cifra(JSON.stringify({ t: a.titulo, c: a.corpo, som: a.som }), s.keys.p256dh, s.keys.auth) });
+  await envia(a.sub, { t: a.titulo, c: a.corpo, som: a.som });
+}
+async function envia(s: any, m: unknown) {
+  const c = await chaves();
+  const r = await fetch(s.endpoint, { method: "POST", redirect: "manual", headers: { Authorization: await vapid(s.endpoint, c.publica, c.privada, CONTATO), "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", TTL: "90", Urgency: "high" }, body: await cifra(JSON.stringify(m), s.keys.p256dh, s.keys.auth) });
   console.log("aviso", r.status, new URL(s.endpoint).hostname, r.ok ? "" : (await r.text()).slice(0, 200));
+}
+/* aviso do começo: 3 segundos depois da série, se o descanso ainda for o mesmo */
+async function comeco(dono: string, n: number, sub: unknown, ini: any) {
+  await dorme(3000);
+  const { data } = await db.from("avisos").select("n").eq("user_id", dono).eq("n", n).not("fim", "is", null).maybeSingle();
+  if (data) await envia(sub, { t: String(ini.t || "").slice(0, 80), c: String(ini.c || "").slice(0, 160), som: false });
 }
 Deno.serve(async (req) => {
   if (req.method == "OPTIONS") return new Response(null, { headers: C });
@@ -55,6 +64,7 @@ Deno.serve(async (req) => {
     const fim = Date.now() + em * 1000;
     const { data, error } = await db.rpc("aviso_grava", { p_user: user.id, p_n: n, p_fim: new Date(fim).toISOString(), p_sub: { endpoint: s.endpoint, keys: { p256dh: s.keys.p256dh, auth: s.keys.auth } }, p_titulo: String(b.titulo || "").slice(0, 80), p_corpo: String(b.corpo || "").slice(0, 160), p_som: !!b.som });
     if (error) { console.error(error.message); return R({ error: "banco" }, 500); }
+    if (data && b.ini && em > 15) EdgeRuntime.waitUntil(comeco(user.id, n, s, b.ini).catch((e) => console.error("falhou", e?.message)));
     if (data) EdgeRuntime.waitUntil(espera(user.id, n, fim).catch((e) => console.error("falhou", e?.message)));
     return R({ ok: true });
   }
