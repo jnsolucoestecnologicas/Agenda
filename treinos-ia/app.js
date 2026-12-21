@@ -293,8 +293,8 @@ let ac=null,rang=true;
 function wake(){try{navigator.wakeLock?.request('screen').catch(()=>{})}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(act())wake();tick()}});
 /* 'ambient': o aviso soa junto com o YouTube ou a música, sem pausar */
-function arm(){try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{}try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}}
-function beep(){try{navigator.vibrate?.(250)}catch{}if(!pref().sound||!ac)return;try{[0].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=1046;g.gain.setValueAtTime(.35,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+.5);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.52)})}catch{}}
+function arm(){if(notif())return;try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{}try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}}
+function beep(){try{navigator.vibrate?.(250)}catch{}if(!pref().sound||!ac||notif())return;try{[0].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=1046;g.gain.setValueAtTime(.35,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+.5);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.52)})}catch{}}
 function tick(){const a=act(),c=$('clk');if(c&&a){const s=Math.floor((Date.now()-a.start)/1e3),h=Math.floor(s/3600);c.textContent=(h?h+':'+mmss(s%3600).padStart(5,'0'):mmss(s))}
   const r=a&&a.rest;if(!r)return;const left=(r.end-Date.now())/1e3;
   if($('rt')){$('rt').textContent=left>0?mmss(left):'Vai!';$('rl').textContent=left>0?'Descanso':'Descanso acabou';$('rb').style.width=Math.max(0,Math.min(100,left/r.tot*100))+'%'}
@@ -305,7 +305,7 @@ const notif=()=>NOT&&!!S&&!S.fim&&Notification.permission=='granted'?LS.get('car
 async function pede(b,viva=true){const r=await fetch(CF.url+'/functions/v1/descanso',{method:'POST',keepalive:viva,headers:{apikey:CF.chave,'Content-Type':'application/json',Authorization:'Bearer '+await token()},body:JSON.stringify(b)});if(!r.ok)throw Object.assign(new Error('aviso'),{st:r.status});return r.json()}
 const ordem=()=>avN=Math.max(avN+1,Date.now());
 function avisa(){if(document.hidden)return;const q=notif(),a=act(),n=Date.now(),d=q&&a?.rest?a.rest.end-n:0,k=d>2500?'r'+a.rest.end+'/'+V.i+'/'+V.s:'';if(k==avK)return;const tinha=avK;avK=k;LS.set('carga:avk',k);if(!q||!k&&!tinha)return;
-  if(!k){pede({acao:'cancelar',n:ordem()}).catch(()=>{});return}
+  if(!k){const fe=+tinha.slice(1).split('/')[0];if(fe&&fe<=n+3e3)return;pede({acao:'cancelar',n:ordem()}).catch(()=>{});return}
   const e=a.ex[V.i],z=e?.sets[V.s],c=e?`${e.n}: série ${V.s+1} de ${e.sets.length}${z?.w?`, ${fmt(z.w)} kg`:''}`:a.name;pede({acao:'marcar',n:ordem(),em:d/1e3,sub:q.sub,som:q.tom!==false,titulo:'Descanso acabou',corpo:c}).catch(()=>{if(avK==k&&d>15e3)setTimeout(()=>{if(avK==k)avK=''},4e3)})}
 /* o navegador pode trocar o endereço de entrega; ao abrir, confere e limpa avisos antigos */
 async function avConf(){if(!NOT)return;try{const g=await navigator.serviceWorker.ready;(await g.getNotifications()).forEach(x=>x.close());const q=LS.get('carga:push');if(!q||Notification.permission!='granted')return;const p=await g.pushManager.getSubscription();if(!p){LS.del('carga:push');return}const j=p.toJSON();if(j.endpoint!=q.sub.endpoint)LS.set('carga:push',{...q,sub:j})}catch{}}
