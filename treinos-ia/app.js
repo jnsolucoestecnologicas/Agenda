@@ -358,7 +358,9 @@ function pickDlg(m,o){const z=m=='troca'?(o.d?D.days[o.d]:act()).ex[o.i]:null;pi
 function customs(){const o={};[...Object.values(D.days).flatMap(d=>d.ex),...Object.values(D.sessions).flatMap(s=>s.ex)].forEach(e=>{if(!GOF[e.n])o[e.n]=e.g});return o}
 const inn=()=>pick.m=='day'?D.days[V.day].ex:pick.m=='live'?act().ex:pick.m=='troca'?(pick.d?D.days[pick.d]:act()).ex:[];
 function plist(){const c=customs(),q=norm(pick.q.trim()),has=new Set(inn().map(e=>e.k)),all=[...Object.entries(c),...Object.entries(GOF).filter(x=>!ALIAS[x[0]])];const gx=$('pg2').scrollLeft;
-  $('pg2').innerHTML=GR.map(g=>`<button data-a="pg" data-v="${g}" aria-pressed="${pick.g==g}">${g}</button>`).join('');$('pg2').scrollLeft=gx;
+  /* sem músculo escolhido e sem busca: primeiro a figura de cada músculo */
+  if(!pick.g&&!q){const n={};all.forEach(([,g])=>n[g]=(n[g]||0)+1);$('pg2').innerHTML='';$('pl').innerHTML=`<p class="sub" style="grid-column:1/-1;margin:2px 0 0">Escolha o músculo, ou busque pelo nome.</p>`+GR.map(g=>`<button class="mg" data-a="pg" data-v="${g}">${g=='Cardio'&&EX['Corrida na esteira']?`<img src="${IM('Corrida na esteira','m')}" alt="" class="mi">`:mi(MG[g]||'pectoralis_major')}<span><b>${g}</b><span class="sub">${pl(n[g]||0,'exercício','exercícios')}</span></span></button>`).join('');return}
+  $('pg2').innerHTML=`<button data-a="pg" data-v="" class="vm">${IC.l}Todos os músculos</button>`+GR.map(g=>`<button data-a="pg" data-v="${g}" aria-pressed="${pick.g==g}">${g}</button>`).join('');$('pg2').scrollLeft=gx;
   const r=all.filter(([n,g])=>(!pick.g||g==pick.g)&&(!q||q.split(/\s+/).every(w=>norm(n).includes(w))));
   $('pl').innerHTML=(q&&!all.some(([n])=>norm(n)==q)?`<button data-a="pAdd" data-v="${esc(pick.q.trim())}" style="grid-column:1/-1"><h3 style="min-height:0">Criar “${esc(pick.q.trim())}”</h3><span class="sub">${pick.g?'em '+pick.g:'escolha o músculo acima'}</span></button>`:'')+r.map(([n,g])=>`<button data-a="pAdd" data-v="${esc(n)}" aria-pressed="${has.has(key(n))}">${thumb({n,g}).replace('class="th"','class="th gr"')}<h3>${esc(n)}</h3><span class="tra">${mi(mus({n,g})[0])}${has.has(key(n))?'<b class="up">No treino</b>':esc(g)}</span></button>`).join('')}
 /* aparelho ocupado: escolher outro do treino ou trocar por um parecido */
@@ -452,7 +454,7 @@ dWd(e){eD(d=>{const v=+e.dataset.v;d.wd=(d.wd||[]).includes(v)?d.wd.filter(x=>x!
 eMove(e){eD(d=>{const i=+e.dataset.v,j=i+ +e.dataset.d;if(d.ex[j])[d.ex[i],d.ex[j]]=[d.ex[j],d.ex[i]]})},
 dCopy(){const d=clone(D.days[V.day]),id=uid('d');d.n=(d.n+' (cópia)').slice(0,60);d.o=nextO();d.wd=[];d.ex.forEach(e=>e.id=uid('e'));save('days',id,d);go('day',{day:id});toast('Treino duplicado.')},
 dDel(){const id=V.day,d=D.days[id];save('days',id,null);go('treinos');toast('Treino excluído.',()=>save('days',id,d))},
-pick(e){if(e.dataset.d)V.day=e.dataset.d;pickDlg(e.dataset.v)},troca(e){TR={d:e.dataset.d,i:+e.dataset.i,sc:'',so:e.dataset.so};mudarDlg()},onde(e){TR.sc=e.dataset.v;const y=$('dlg').scrollTop;TR.live?outroDlg('p'):mudarDlg();$('dlg').scrollTop=y},remove(){TR.d||TR.sc?muda(null):exclui('',TR.i)},pg(e){pick.g=pick.g==e.dataset.v?'':e.dataset.v;plist()},
+pick(e){if(e.dataset.d)V.day=e.dataset.d;pickDlg(e.dataset.v)},troca(e){TR={d:e.dataset.d,i:+e.dataset.i,sc:'',so:e.dataset.so};mudarDlg()},onde(e){TR.sc=e.dataset.v;const y=$('dlg').scrollTop;TR.live?outroDlg('p'):mudarDlg();$('dlg').scrollTop=y},remove(){TR.d||TR.sc?muda(null):exclui('',TR.i)},pg(e){pick.g=pick.g==e.dataset.v?'':e.dataset.v;plist();$('dlg').scrollTop=0},
 pAdd(e){const n=e.dataset.v,x=mkEx(n,GOF[n]||customs()[n]||pick.g),k=x.k;
   if(pick.m=='solo'){shut();arm();saveA({dayId:null,name:x.n,start:Date.now(),ex:[mkLive(x)],rest:null});wake();go('live',{i:0,s:0});return}
   if(pick.m=='troca'){if(inn().some(z=>z.k==k))return;muda(x);return}
