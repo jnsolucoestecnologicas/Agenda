@@ -2244,5 +2244,5 @@ Object.assign(window.EXS,{"Supino reto com pegada aberta":{"g":"Peito","q":"Barr
 /* trocas preferidas: aparecem primeiro em Trocar */
 Object.assign(window.EXS['Panturrilha em pé'],{t:['Panturrilha sentado','Panturrilha no leg press','Panturrilha no Smith']});Object.assign(window.EXS['Panturrilha sentado'],{t:['Panturrilha em pé','Panturrilha no leg press']});
 /* imagens do personagem do usuário (animadas) */
-Object.assign(window.EXS['Puxada frontal'],{i:'puxada-frontal-seu',f:1,l:2,a:'',bg:'#2f2d30'});
+Object.assign(window.EXS['Puxada frontal'],{i:'puxada-frontal-seu2',f:1,l:2,a:'',bg:'#171717'});
 Object.assign(window.EXS['Elevação lateral'],{i:'elevacao-lateral-seu',f:1,l:2,a:'',bg:'#191919'});
