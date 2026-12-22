@@ -2264,3 +2264,5 @@ Object.assign(window.EXS['Cadeira adutora'],{i:'cadeira-adutora-seu',f:1,l:2,a:'
 Object.assign(window.EXS['Encolhimento com halteres'],{i:'encolhimento-halteres-seu',f:1,l:2,a:'',bg:'#191918'});
 Object.assign(window.EXS['Flexora ajoelhado na máquina'],{i:'flexora-ajoelhado-seu',f:1,l:2,a:'',bg:'#181818'});
 Object.assign(window.EXS['Rosca martelo'],{i:'rosca-martelo-seu',f:1,l:2,a:'',bg:'#1b1b1b'});
+Object.assign(window.EXS['Tríceps na polia com barra'],{i:'triceps-cabo-seu',f:1,l:2,v:0,a:'',bg:'#010101'});
+Object.assign(window.EXS['Tríceps no cabo com pegada supinada'],{i:'triceps-supinada-seu',f:1,l:2,v:0,a:'',bg:'#191619'});
