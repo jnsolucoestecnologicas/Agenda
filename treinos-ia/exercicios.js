@@ -2266,3 +2266,15 @@ Object.assign(window.EXS['Flexora ajoelhado na máquina'],{i:'flexora-ajoelhado-
 Object.assign(window.EXS['Rosca martelo'],{i:'rosca-martelo-seu',f:1,l:2,a:'',bg:'#1b1b1b'});
 Object.assign(window.EXS['Tríceps na polia com barra'],{i:'triceps-cabo-seu',f:1,l:2,v:0,a:'',bg:'#010101'});
 Object.assign(window.EXS['Tríceps no cabo com pegada supinada'],{i:'triceps-supinada-seu',f:1,l:2,v:0,a:'',bg:'#191619'});
+Object.assign(window.EXS['Afundo para trás com halteres'],{i:'afundo-tras-seu',f:1,l:2,v:0,a:'',bg:'#141414'});
+Object.assign(window.EXS['Mesa flexora'],{i:'mesa-flexora-seu',f:1,l:2,v:0,a:'',bg:'#141414'});
+Object.assign(window.EXS['Leg press unilateral'],{i:'leg-unilateral-seu',f:1,l:2,v:0,a:'',bg:'#141414'});
+Object.assign(window.EXS['Crucifixo inverso na máquina'],{i:'crucifixo-inverso-seu',f:1,l:2,v:0,a:'',bg:'#141414'});
+Object.assign(window.EXS['Supino reto com barra'],{i:'supino-reto-seu',f:1,l:2,v:0,a:'',bg:'#141313'});
+Object.assign(window.EXS['Prancha'],{i:'prancha-seu',f:1,l:2,v:0,a:'',bg:'#141313'});
+Object.assign(window.EXS['Corrida na esteira'],{i:'corrida-esteira-seu',f:1,l:2,v:0,a:'',bg:'#161615'});
+Object.assign(window.EXS['Extensão lombar'],{i:'extensao-lombar-seu',f:1,l:2,v:0,a:'',bg:'#141313'});
+Object.assign(window.EXS['Agachamento sumô'],{i:'agachamento-sumo-seu',f:1,l:2,v:0,a:'',bg:'#131313'});
+Object.assign(window.EXS['Afundo com halteres'],{i:'afundo-halteres-seu',f:1,l:2,v:0,a:'',bg:'#131313'});
+Object.assign(window.EXS['Agachamento livre'],{i:'agachamento-livre-seu',f:1,l:2,v:0,a:'',bg:'#131314'});
+Object.assign(window.EXS['Mergulho assistido na máquina'],{i:'mergulho-assistido-seu',f:1,l:2,v:0,a:'',bg:'#131313'});
