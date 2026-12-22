@@ -2253,3 +2253,5 @@ Object.assign(window.EXS['Remada máquina'],{i:'remada-maquina-seu',f:1,l:2,a:''
 Object.assign(window.EXS,{"Rosca direta com halteres":{"g":"Bíceps","q":"Halteres","p":["Em pé, um halter em cada mão, braços esticados e palmas para a frente.","Dobre os dois cotovelos juntos e suba os halteres até a altura dos ombros.","Desça devagar até esticar os braços."],"x":"Balançar o tronco ou afastar os cotovelos do corpo.","i":"","f":1,"m":["biceps_brachii"],"n":["brachialis","forearm_flexors"],"l":2}});
 Object.assign(window.EXS['Rosca direta com halteres'],{i:'rosca-halteres-seu',f:1,l:2,a:'',bg:'#151414'});
 Object.assign(window.EXS['Rosca alternada'],{i:'rosca-alternada-seu',f:1,l:2,a:'',bg:'#141414'});
+Object.assign(window.EXS['Rosca direta com barra'],{i:'rosca-barra-seu',f:1,l:2,a:'',bg:'#141414'});
+Object.assign(window.EXS['Panturrilha em pé'],{i:'panturrilha-pe-seu',f:1,l:2,a:'',bg:'#141414'});
