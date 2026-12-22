@@ -2248,3 +2248,4 @@ Object.assign(window.EXS['Puxada frontal'],{i:'puxada-frontal-seu2',f:1,l:2,a:''
 Object.assign(window.EXS['Elevação lateral'],{i:'elevacao-lateral-seu',f:1,l:2,a:'',bg:'#191919'});
 Object.assign(window.EXS['Pulldown com braços estendidos'],{i:'pulldown-bracos-seu',f:1,l:2,a:'',bg:'#1b1b1b'});
 Object.assign(window.EXS['Rosca concentrada'],{i:'rosca-concentrada-seu',f:1,l:2,a:'',bg:'#181718'});
+Object.assign(window.EXS['Remada máquina'],{i:'remada-maquina-seu',f:1,l:2,a:'',bg:'#141414'});
