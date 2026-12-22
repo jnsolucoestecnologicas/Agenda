@@ -2255,3 +2255,5 @@ Object.assign(window.EXS['Rosca direta com halteres'],{i:'rosca-halteres-seu',f:
 Object.assign(window.EXS['Rosca alternada'],{i:'rosca-alternada-seu',f:1,l:2,a:'',bg:'#141414'});
 Object.assign(window.EXS['Rosca direta com barra'],{i:'rosca-barra-seu',f:1,l:2,a:'',bg:'#141414'});
 Object.assign(window.EXS['Panturrilha em pé'],{i:'panturrilha-pe-seu',f:1,l:2,a:'',bg:'#141414'});
+Object.assign(window.EXS['Cadeira extensora'],{i:'cadeira-extensora-seu',f:1,l:2,a:'',bg:'#181818'});
+Object.assign(window.EXS['Desenvolvimento máquina'],{i:'desenvolvimento-maquina-seu',f:1,l:2,a:'',bg:'#1c1c1c'});
