@@ -2243,5 +2243,3 @@ Object.assign(window.EXS,{"Supino reto com pegada aberta":{"g":"Peito","q":"Barr
 "Perdigueiro":{"g":"Abdômen","q":"Peso do corpo","p":["Fique em quatro apoios, mãos sob os ombros.","Estique um braço e a perna oposta ao mesmo tempo.","Volte e troque de lado."],"x":"Girar o quadril.","i":"bird-dog","f":2,"m":["erector_spinae","transverse_abdominis"],"n":["gluteus_maximus"],"l":2}});
 /* trocas preferidas: aparecem primeiro em Trocar */
 Object.assign(window.EXS['Panturrilha em pé'],{t:['Panturrilha sentado','Panturrilha no leg press','Panturrilha no Smith']});Object.assign(window.EXS['Panturrilha sentado'],{t:['Panturrilha em pé','Panturrilha no leg press']});
-/* imagem própria do usuário (animada) */
-Object.assign(window.EXS['Supino inclinado com barra'],{i:'supino-inclinado-seu',f:1,l:2,a:'',bg:'#18181a'});
