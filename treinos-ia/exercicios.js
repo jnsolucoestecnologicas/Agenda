@@ -2257,3 +2257,10 @@ Object.assign(window.EXS['Rosca direta com barra'],{i:'rosca-barra-seu',f:1,l:2,
 Object.assign(window.EXS['Panturrilha em pé'],{i:'panturrilha-pe-seu',f:1,l:2,a:'',bg:'#141414'});
 Object.assign(window.EXS['Cadeira extensora'],{i:'cadeira-extensora-seu',f:1,l:2,a:'',bg:'#181818'});
 Object.assign(window.EXS['Desenvolvimento máquina'],{i:'desenvolvimento-maquina-seu',f:1,l:2,a:'',bg:'#1c1c1c'});
+Object.assign(window.EXS['Crossover na polia'],{i:'crossover-alto-seu',f:1,l:2,a:'',bg:'#181616'});
+Object.assign(window.EXS['Supino inclinado com barra'],{i:'supino-inclinado-seu',f:1,l:2,a:'',bg:'#1b1b1b'});
+Object.assign(window.EXS['Encolhimento por trás com barra'],{i:'encolhimento-tras-seu',f:1,l:2,a:'',bg:'#161716'});
+Object.assign(window.EXS['Cadeira adutora'],{i:'cadeira-adutora-seu',f:1,l:2,a:'',bg:'#1b1b1b'});
+Object.assign(window.EXS['Encolhimento com halteres'],{i:'encolhimento-halteres-seu',f:1,l:2,a:'',bg:'#191918'});
+Object.assign(window.EXS['Flexora ajoelhado na máquina'],{i:'flexora-ajoelhado-seu',f:1,l:2,a:'',bg:'#181818'});
+Object.assign(window.EXS['Rosca martelo'],{i:'rosca-martelo-seu',f:1,l:2,a:'',bg:'#1b1b1b'});
