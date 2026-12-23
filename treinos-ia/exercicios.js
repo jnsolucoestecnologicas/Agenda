@@ -2294,3 +2294,5 @@ Object.assign(window.EXS['Leg press 45°'],{i:'leg-press-seu',f:1,l:2,v:0,a:'',b
 Object.assign(window.EXS['Puxada alta na máquina'],{i:'puxada-maquina-seu',f:1,l:2,v:0,a:'',bg:'#0c0b0b'});
 Object.assign(window.EXS['Agachamento búlgaro'],{fm:{i:'bulgaro-fem',f:1,l:3,v:0,a:'',bg:'#0c0c0b'}});
 Object.assign(window.EXS['Agachamento livre'],{fm:{i:'agachamento-livre-fem',f:1,l:3,v:0,a:'',bg:'#0f0e0d'}});
+Object.assign(window.EXS['Afundo com halteres'],{fm:{i:'afundo-halteres-fem',f:1,l:3,v:0,a:'',bg:'#0b0b0b'}});
+Object.assign(window.EXS['Agachamento sumô'],{fm:{i:'agachamento-sumo-fem',f:1,l:3,v:0,a:'',bg:'#0b0b0b'}});
