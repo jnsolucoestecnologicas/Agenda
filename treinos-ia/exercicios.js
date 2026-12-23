@@ -2300,3 +2300,7 @@ Object.assign(window.EXS['Supino reto com barra'],{fm:{i:'supino-reto-fem',f:1,l
 Object.assign(window.EXS['Prancha'],{fm:{i:'prancha-fem',f:1,l:3,v:0,a:'',bg:'#0b0b0b'}});
 Object.assign(window.EXS['Corrida na esteira'],{fm:{i:'corrida-esteira-fem',f:1,l:3,v:0,a:'',bg:'#050505'}});
 Object.assign(window.EXS['Cadeira extensora'],{fm:{i:'cadeira-extensora-fem',f:1,l:3,v:0,a:'',bg:'#0b0b0b'}});
+Object.assign(window.EXS['Extensão lombar'],{fm:{i:'extensao-lombar-fem',f:1,l:3,v:0,a:'',bg:'#090807'}});
+Object.assign(window.EXS['Crucifixo inverso na máquina'],{fm:{i:'crucifixo-inverso-fem',f:1,l:3,v:0,a:'',bg:'#131210'}});
+Object.assign(window.EXS['Remada baixa na polia'],{fm:{i:'remada-baixa-fem',f:1,l:3,v:0,a:'',bg:'#100e0d'}});
+Object.assign(window.EXS['Puxada frontal'],{fm:{i:'puxada-frontal-fem',f:1,l:3,v:0,a:'',bg:'#101115'}});
