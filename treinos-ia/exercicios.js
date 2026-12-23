@@ -2289,3 +2289,6 @@ Object.assign(window.EXS['Cadeira extensora unilateral'],{i:'extensora-unilatera
 Object.assign(window.EXS['Rosca sentado com halteres'],{i:'rosca-sentado-seu',f:1,l:2,v:0,a:'',bg:'#141414'});
 Object.assign(window.EXS['Cadeira abdutora'],{i:'cadeira-abdutora-seu',f:1,l:2,v:0,a:'',bg:'#0c080b'});
 Object.assign(window.EXS['Agachamento hack'],{i:'agachamento-hack-seu',f:1,l:2,v:0,a:'',bg:'#05070c'});
+Object.assign(window.EXS['Voador (peck deck)'],{i:'voador-seu',f:1,l:2,v:0,a:'',bg:'#181718'});
+Object.assign(window.EXS['Leg press 45°'],{i:'leg-press-seu',f:1,l:2,v:0,a:'',bg:'#0c0b0b'});
+Object.assign(window.EXS['Puxada alta na máquina'],{i:'puxada-maquina-seu',f:1,l:2,v:0,a:'',bg:'#0c0b0b'});
