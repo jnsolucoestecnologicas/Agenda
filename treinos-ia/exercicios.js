@@ -2304,3 +2304,9 @@ Object.assign(window.EXS['Extensão lombar'],{fm:{i:'extensao-lombar-fem',f:1,l:
 Object.assign(window.EXS['Crucifixo inverso na máquina'],{fm:{i:'crucifixo-inverso-fem',f:1,l:3,v:0,a:'',bg:'#131210'}});
 Object.assign(window.EXS['Remada baixa na polia'],{fm:{i:'remada-baixa-fem',f:1,l:3,v:0,a:'',bg:'#100e0d'}});
 Object.assign(window.EXS['Puxada frontal'],{fm:{i:'puxada-frontal-fem',f:1,l:3,v:0,a:'',bg:'#101115'}});
+Object.assign(window.EXS['Tríceps na polia com barra'],{fm:{i:'triceps-cabo-fem',f:1,l:3,v:0,a:'',bg:'#0b0d0c'}});
+Object.assign(window.EXS['Leg press unilateral'],{fm:{i:'leg-unilateral-fem',f:1,l:3,v:0,a:'',bg:'#131113'}});
+Object.assign(window.EXS['Voador (peck deck)'],{fm:{i:'voador-fem',f:1,l:3,v:0,a:'',bg:'#090d15'}});
+Object.assign(window.EXS['Tríceps francês com corda no cabo'],{fm:{i:'triceps-frances-fem',f:1,l:3,v:0,a:'',bg:'#1d1b1b'}});
+Object.assign(window.EXS['Supino inclinado com barra'],{fm:{i:'supino-inclinado-fem',f:1,l:3,v:0,a:'',bg:'#151413'}});
+Object.assign(window.EXS['Rosca sentado com halteres'],{fm:{i:'rosca-sentado-fem',f:1,l:3,v:0,a:'',bg:'#161617'}});
