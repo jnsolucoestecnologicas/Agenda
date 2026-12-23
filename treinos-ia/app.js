@@ -113,7 +113,9 @@ const st=(s,u)=>(s.w?fmt(s.w)+'×':'')+(s.r??'–')+(u!='reps'?' '+u:'');
 /* força estimada de uma série (Epley): junta carga e repetições num número só */
 const e1=e=>Math.max(0,...work(e).map(s=>s.w?s.w*(1+(s.r||0)/30):(s.r||0)));
 const letter=i=>String.fromCharCode(65+i%26);
-const mkEx=(n,g)=>{const gg=g||GOF[n]||'Peito',u=gg=='Cardio'?'min':EX[n]?.u||(/^Prancha/.test(n)?'seg':'reps');return{id:uid('e'),k:key(ALIAS[n]||n),n,g:gg,u,s:u=='min'?1:3,r:u=='min'?'20':u=='seg'?'30':'10-12',rest:u=='min'?0:pref().rest,w:null,note:''}};
+/* descanso escolhido para cada exercício: vale em todos os treinos e nas próximas vezes */
+const dsc=(k,v)=>pref().desc?.[k]??v;
+const mkEx=(n,g)=>{const gg=g||GOF[n]||'Peito',u=gg=='Cardio'?'min':EX[n]?.u||(/^Prancha/.test(n)?'seg':'reps');return{id:uid('e'),k:key(ALIAS[n]||n),n,g:gg,u,s:u=='min'?1:3,r:u=='min'?'20':u=='seg'?'30':'10-12',rest:u=='min'?0:dsc(key(ALIAS[n]||n),pref().rest),w:null,note:''}};
 const plan=e=>`${e.s} × ${e.r}${e.u!='reps'?' '+e.u:''}`;
 const faixa=e=>{const m=String(e.r).match(/\d+/g)||[10];return[+m[0],+(m[1]||m[0])]};
 /* ---------- progressão: decide o próximo passo a partir do histórico ---------- */
@@ -394,13 +396,13 @@ function outroDlg(t){const a=act(),e=a.ex[V.i],f=a.ex.map((x,i)=>({x,i})).filter
   dlg(head('Aparelho ocupado?')+`${f.length&&ok?`<div class="seg3 dois">${[['','Outro do treino'],['p','Trocar ou remover']].map(q=>`<button data-a="outro" data-v="${q[0]}" aria-pressed="${(t||'')==q[0]}">${q[1]}</button>`).join('')}</div>`:''}${t=='p'?mudar():`<p style="margin-top:12px">Escolha outro para fazer agora.${ok?` <b>${esc(e.n)}</b> fica para depois.`:''}</p><div class="exs ir">${f.map(({x,i})=>{const d=x.sets.filter(z=>z.d).length;return`<button class="lin pr" data-a="ir" data-i="${i}">${thumb(x)}<span class="grow"><h3>${esc(x.n)}</h3><span class="tra">${mi(mus(x)[0])}${esc(trab(x))}</span><span class="sub">${x.pu?'Ficou para depois, ':''}${d?`${d} de ${x.sets.length} séries feitas`:pl(x.sets.length,'série','séries')}</span></span><b>Fazer</b></button>`}).join('')}</div>`}`)}
 /* troca (x) ou remove (sem x). As séries já feitas no treino em andamento continuam registradas */
 function muda(x){if(TR.hoje&&!TR.sc){const{d,i}=TR,o=D.days[d].ex[i],sb=subsDe(d),os={...sb},op=pulo(d);TR=null;shut();
-    if(x){const m={...sb};if(x.k==o.k)delete m[o.id];else m[o.id]=o.u==x.u?{...x,id:o.id,s:o.s,r:o.r,rest:o.rest}:{...x,id:o.id};subsPut(d,m)}else pula(d,[...op,o.id]);
+    if(x){const m={...sb};if(x.k==o.k)delete m[o.id];else m[o.id]=o.u==x.u?{...x,id:o.id,s:o.s,r:o.r,rest:dsc(x.k,o.rest)}:{...x,id:o.id};subsPut(d,m)}else pula(d,[...op,o.id]);
     render();toast(x?`Trocado por ${x.n} só hoje.`:`${(sb[o.id]||o).n} saiu só do treino de hoje.`,()=>{subsPut(d,os);pula(d,op)});return}
   if(TR.hoje){const m={...subsDe(TR.d)};delete m[alvo().id];subsPut(TR.d,m)}
   const v=clone(alvo()),on=letras(v.k),vivo=!TR.d,oldA=vivo?act():null,i0=V.i,s0=V.s,antes=[],ti=TR.i;
   (TR.sc?days().filter(d=>d.ex.some(z=>z.k==v.k)).map(d=>d.id):TR.d?[TR.d]:[]).forEach(id=>{const o=clone(D.days[id]),d=clone(o),ja=x&&d.ex.some(z=>z.k==x.k);antes.push([id,o]);
-    d.ex=d.ex.flatMap(z=>z.k!=v.k?[z]:!x||ja?[]:[z.u==x.u?{...x,id:uid('e'),s:z.s,r:z.r,rest:z.rest}:{...x,id:uid('e')}]);save('days',id,d)});
-  if(vivo){let np=ti;eA(a=>{const q=a.ex[ti],d=q.sets.filter(z=>z.d),f=q.sets.length-d.length,n=x?[q.u==x.u?mkLive({...x,s:Math.max(1,f),r:q.r,rest:q.rest},d.length?Math.max(1,f):0):mkLive(x)]:[];
+    d.ex=d.ex.flatMap(z=>z.k!=v.k?[z]:!x||ja?[]:[z.u==x.u?{...x,id:uid('e'),s:z.s,r:z.r,rest:dsc(x.k,z.rest)}:{...x,id:uid('e')}]);save('days',id,d)});
+  if(vivo){let np=ti;eA(a=>{const q=a.ex[ti],d=q.sets.filter(z=>z.d),f=q.sets.length-d.length,n=x?[q.u==x.u?mkLive({...x,s:Math.max(1,f),r:q.r,rest:dsc(x.k,q.rest)},d.length?Math.max(1,f):0):mkLive(x)]:[];
       a.ex.splice(ti,1,...(d.length?[{...q,pu:0,sets:d}]:[]),...n);if(d.length)np=ti+1;if(n[0])a.at=n[0].k},1);
     const L=act().ex;if(V.t=='live'&&L.length){if(!L[np]||!pend1(L[np])){const k=L.findIndex((z,i)=>i>=np&&pend1(z));np=k>=0?k:Math.max(0,L.findIndex(pend1))}V.i=np;V.s=Math.max(0,L[np].sets.findIndex(z=>!z.d));const at=L[np].k;eA(a=>{a.at=at},1)}}
   const pr=x?'n':'d',quem=x?`Trocado por ${x.n}`:'Exercício removido',lugar=TR.sc?` ${pr}${on.startsWith('treinos')?'os':'o'} ${on}`:vivo?` só ${pr}o treino de hoje`:'';TR=null;shut();render();if(V.t=='live')vai();
@@ -414,11 +416,16 @@ let GH=[];
 function chart(H){const v=$('ch');if(!v)return;const kg=H.some(h=>h.e.sets.some(s=>s.w)),ys=H.map(h=>Math.max(...h.e.sets.map(s=>(kg?s.w:s.r)||0))),W=v.clientWidth||330,a=Math.min(...ys),b=Math.max(...ys),X=i=>24+i*(W-48)/(H.length-1),Y=n=>b==a?80:36+(b-n)/(b-a)*92,sh=new Set([0,ys.length-1]);v.setAttribute('viewBox',`0 0 ${W} 170`);
   v.innerHTML=`<path d="${ys.map((n,i)=>(i?'L':'M')+X(i)+' '+Y(n)).join('')}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`+ys.map((n,i)=>i==ys.length-1?`<circle cx="${X(i)}" cy="${Y(n)}" r="6" fill="var(--hot)"/>`:'').join('')+[...sh].map(i=>`<text x="${X(i)}" y="${Y(ys[i])-14}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${fmt(ys[i])}</text><text x="${i?W-2:2}" y="164" text-anchor="${i?'end':'start'}" font-size="13" fill="var(--sub)">${dm(pd(H[i].d))}</text>`).join('')}
 let ED=null;const edEx=()=>ED.live?act()?.ex[V.i]:D.days[V.day]?.ex.find(e=>e.id==ED.id);
-function edSave(f){if(ED.live){const a=clone(act()),e=a.ex[V.i];f(e);saveA(a);const d=D.days[a.dayId];if(d&&d.ex.some(q=>q.id==e.id)){const c=clone(d),t=c.ex.find(q=>q.id==e.id);t.rest=e.rest;t.note=e.note;save('days',a.dayId,c)}}else{const d=clone(D.days[V.day]);f(d.ex.find(e=>e.id==ED.id));save('days',V.day,d)}}
+function edSave(f){if(ED.live){const a=clone(act()),e=a.ex[V.i];f(e);saveA(a);const d=D.days[a.dayId];if(d&&d.ex.some(q=>q.id==e.id)){const c=clone(d),t=c.ex.find(q=>q.id==e.id);if(t.k==e.k)t.rest=e.rest;t.note=e.note;save('days',a.dayId,c)}}else{const d=clone(D.days[V.day]);f(d.ex.find(e=>e.id==ED.id));save('days',V.day,d)}}
+/* grava o descanso do exercício em todos os treinos, na troca só de hoje e no treino em andamento */
+function dSalva(f){edSave(f);const{k,rest}=edEx(),muda=e=>e.k==k&&e.rest!=rest,p=pref();save('state','prefs'+P,{...p,desc:{...p.desc,[k]:rest}});
+  Object.entries(D.days).forEach(([id,d])=>{if(mine(d)&&d.ex.some(muda)){const c=clone(d);c.ex.forEach(e=>{if(muda(e))e.rest=rest});save('days',id,c)}});
+  const z=D.state['subs'+P];if(z&&Object.values(z.x).some(m=>Object.values(m).some(muda))){const c=clone(z);Object.values(c.x).forEach(m=>Object.values(m).forEach(e=>{if(muda(e))e.rest=rest}));save('state','subs'+P,c)}
+  const a=act();if(a&&a.ex.some(muda)){const c=clone(a);c.ex.forEach(e=>{if(muda(e))e.rest=rest});saveA(c)}}
 const yt=n=>`<a class="btn full" style="margin-top:20px" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent('execução '+n)}">Ver vídeo no YouTube</a>`;
 function exDlg(){const e=edEx();if(!e)return;dlg(head(esc(e.n))+(ED.live?'':`<div style="border-radius:22px;overflow:hidden">${duo(e)}</div>${stepper('xs','Séries',e.s,'xS')}
   <div class="row" style="gap:12px;align-items:end"><div class="fld grow"><label for="xr">${e.u=='reps'?'Repetições':'Tempo'} por série</label><input id="xr" data-i="xr" value="${esc(e.r)}" maxlength="12" placeholder="10-12"></div><div class="fld grow"><label for="xw">Carga inicial (kg)</label><input id="xw" data-i="xw" inputmode="decimal" value="${fmt(e.w)}" placeholder="opcional"></div></div>`)
-  +stepper('xd','Descanso entre séries',e.rest?mmss(e.rest):'sem','xD')+`<div class="chips" style="margin-top:10px">${[45,60,90,120,180].map(v=>`<button data-a="xDs" data-v="${v}" style="flex:1;padding:0" aria-pressed="${e.rest==v}">${mmss(v)}</button>`).join('')}</div>
+  +stepper('xd','Descanso entre séries',e.rest?mmss(e.rest):'sem','xD')+`<div class="chips" style="margin-top:10px">${[45,60,90,120,180].map(v=>`<button data-a="xDs" data-v="${v}" style="flex:1;padding:0" aria-pressed="${e.rest==v}">${mmss(v)}</button>`).join('')}</div><p class="sub" style="margin-top:8px">Vale para todos os treinos com este exercício.</p>
   <div class="fld"><label for="xo">Nota</label><input id="xo" data-i="xo" value="${esc(e.note)}" maxlength="160" placeholder="Ex.: banco no furo 4, pegada aberta"></div>
   ${ED.live?'':`<div class="fld"><div class="lab">Contar por</div><div class="chips">${[['reps','Repetições'],['seg','Segundos'],['min','Minutos']].map(u=>`<button data-a="xU" data-v="${u[0]}" aria-pressed="${e.u==u[0]}">${u[1]}</button>`).join('')}</div></div><div class="fld"><label for="xn">Nome</label><input id="xn" data-i="xn" value="${esc(e.n)}" maxlength="70"></div><div class="fld"><label for="xg">Músculo</label><select id="xg" data-i="xg">${GR.map(g=>`<option ${g==e.g?'selected':''}>${g}</option>`).join('')}</select></div>`}${yt(e.n)}
   <div class="row" style="margin-top:10px">${ED.live?`<button class="btn grow" data-a="outro" data-v="p">Trocar ou remover</button>`:`<button class="btn grow" data-a="troca" data-d="${V.day}" data-i="${D.days[V.day].ex.indexOf(e)}">Trocar ou remover</button><button class="btn pri grow" data-a="close">Pronto</button>`}</div>`)}
@@ -481,7 +488,7 @@ pAdd(e){const n=e.dataset.v,x=mkEx(n,GOF[n]||customs()[n]||pick.g),k=x.k;
 exEd(e){ED={id:e.dataset.v};exDlg()},liveEx(){ED={live:1};exDlg()},
 xS(e){edSave(x=>x.s=Math.max(1,Math.min(12,x.s+ +e.dataset.d)));$('xs').textContent=edEx().s},
 xU(e){edSave(x=>{x.u=e.dataset.v;x.r=x.u=='reps'?'10-12':x.u=='seg'?'30':'20'});exDlg()},
-xD(e){edSave(x=>x.rest=Math.max(0,Math.min(600,x.rest+15*e.dataset.d)));dRef()},xDs(e){edSave(x=>x.rest=+e.dataset.v);dRef()},
+xD(e){dSalva(x=>x.rest=Math.max(0,Math.min(600,x.rest+15*e.dataset.d)));dRef()},xDs(e){dSalva(x=>x.rest=+e.dataset.v);dRef()},
 begin(e){iniciar(e.dataset.v,0)},pkDay(e){V.pk=e.dataset.v;V.pkd=ymd(new Date());render()},
 salvaEComeca(e){const{v,i}=e.dataset;if(act().ex.some(x=>x.sets.some(z=>z.d)))A.finOk();shut();iniciar(v,+i)},
 jump(e){const i=+e.dataset.v,a=act();if(!a.ex[i])return;eA(q=>{q.at=q.ex[i].k},1);V.i=i;V.s=Math.max(0,a.ex[i].sets.findIndex(s=>!s.d));render();vai()},
@@ -495,7 +502,7 @@ exHoje(){const{d,i}=TR;if(!d)return muda(null);const e=D.days[d].ex[i],old=pulo(
 exSemana(){TR.sc='s';muda(null)},
 ordFim(){ordFim()},
 tiraEx(){exclui('',V.i)},
-mDesc(){const e=act().ex[V.i];ED={live:1};folha('Descanso',esc(e.n),`<div class="step" style="margin-top:18px"><button data-a="xD" data-d="-1" aria-label="Diminuir descanso">−</button><output id="xd">${e.rest?mmss(e.rest):'sem'}</output><button data-a="xD" data-d="1" aria-label="Aumentar descanso">+</button></div><div class="chips" style="margin:12px 0">${[45,60,90,120,180].map(v=>`<button data-a="xDs" data-v="${v}" style="flex:1;padding:0" aria-pressed="${e.rest==v}">${mmss(v)}</button>`).join('')}</div><p class="sub">Fica salvo neste exercício da ficha.</p>`,'Pronto')},
+mDesc(){const e=act().ex[V.i];ED={live:1};folha('Descanso',esc(e.n),`<div class="step" style="margin-top:18px"><button data-a="xD" data-d="-1" aria-label="Diminuir descanso">−</button><output id="xd">${e.rest?mmss(e.rest):'sem'}</output><button data-a="xD" data-d="1" aria-label="Aumentar descanso">+</button></div><div class="chips" style="margin:12px 0">${[45,60,90,120,180].map(v=>`<button data-a="xDs" data-v="${v}" style="flex:1;padding:0" aria-pressed="${e.rest==v}">${mmss(v)}</button>`).join('')}</div><p class="sub">Fica salvo para as próximas vezes, em todos os treinos com este exercício.</p>`,'Pronto')},
 ck(b){if(b?.dataset.s!=null)V.s=+b.dataset.s;arm();let nx=null;const a0=act();if(a0.ex.every(x=>x.sets.every(z=>z.d))&&!a0.ex[V.i].sets[V.s].d)return finDlg(1);
   let sem=0,fz=null;
   eA((a,x)=>{const s=x.sets[V.s];s.d=s.d?0:1;a.rest=null;if(!s.d)return;s.t=Date.now();if(s.r==null)s.r=faixa(x)[0];x.pu=0;fz=recorde(x,s);
