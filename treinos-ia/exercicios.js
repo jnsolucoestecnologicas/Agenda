@@ -2278,3 +2278,14 @@ Object.assign(window.EXS['Agachamento sumô'],{i:'agachamento-sumo-seu',f:1,l:2,
 Object.assign(window.EXS['Afundo com halteres'],{i:'afundo-halteres-seu',f:1,l:2,v:0,a:'',bg:'#131313'});
 Object.assign(window.EXS['Agachamento livre'],{i:'agachamento-livre-seu',f:1,l:2,v:0,a:'',bg:'#131314'});
 Object.assign(window.EXS['Mergulho assistido na máquina'],{i:'mergulho-assistido-seu',f:1,l:2,v:0,a:'',bg:'#131313'});
+Object.assign(window.EXS['Rosca de punho sentado com barra'],{i:'punho-sentado-seu',f:1,l:2,v:0,a:'',bg:'#0f0f0e'});
+Object.assign(window.EXS['Rosca de punho por trás com barra'],{i:'punho-tras-seu',f:1,l:2,v:0,a:'',bg:'#0d0d0d'});
+Object.assign(window.EXS['Cadeira flexora'],{i:'cadeira-flexora-seu',f:1,l:2,v:0,a:'',bg:'#141413'});
+Object.assign(window.EXS['Tríceps francês com corda no cabo'],{i:'triceps-frances-seu',f:1,l:2,v:0,a:'',bg:'#141414'});
+Object.assign(window.EXS['Crossover no cabo baixo'],{i:'crossover-baixo-seu',f:1,l:2,v:0,a:'',bg:'#141414'});
+Object.assign(window.EXS['Remada baixa na polia'],{i:'remada-baixa-seu',f:1,l:2,v:0,a:'',bg:'#131313'});
+Object.assign(window.EXS['Agachamento búlgaro'],{i:'bulgaro-seu',f:1,l:2,v:0,a:'',bg:'#100f10'});
+Object.assign(window.EXS['Cadeira extensora unilateral'],{i:'extensora-unilateral-seu',f:1,l:2,v:0,a:'',bg:'#141413'});
+Object.assign(window.EXS['Rosca sentado com halteres'],{i:'rosca-sentado-seu',f:1,l:2,v:0,a:'',bg:'#141414'});
+Object.assign(window.EXS['Cadeira abdutora'],{i:'cadeira-abdutora-seu',f:1,l:2,v:0,a:'',bg:'#0c080b'});
+Object.assign(window.EXS['Agachamento hack'],{i:'agachamento-hack-seu',f:1,l:2,v:0,a:'',bg:'#05070c'});
