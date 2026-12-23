@@ -2296,3 +2296,7 @@ Object.assign(window.EXS['Agachamento búlgaro'],{fm:{i:'bulgaro-fem',f:1,l:3,v:
 Object.assign(window.EXS['Agachamento livre'],{fm:{i:'agachamento-livre-fem',f:1,l:3,v:0,a:'',bg:'#0f0e0d'}});
 Object.assign(window.EXS['Afundo com halteres'],{fm:{i:'afundo-halteres-fem',f:1,l:3,v:0,a:'',bg:'#0b0b0b'}});
 Object.assign(window.EXS['Agachamento sumô'],{fm:{i:'agachamento-sumo-fem',f:1,l:3,v:0,a:'',bg:'#0b0b0b'}});
+Object.assign(window.EXS['Supino reto com barra'],{fm:{i:'supino-reto-fem',f:1,l:3,v:0,a:'',bg:'#0e0f0e'}});
+Object.assign(window.EXS['Prancha'],{fm:{i:'prancha-fem',f:1,l:3,v:0,a:'',bg:'#0b0b0b'}});
+Object.assign(window.EXS['Corrida na esteira'],{fm:{i:'corrida-esteira-fem',f:1,l:3,v:0,a:'',bg:'#050505'}});
+Object.assign(window.EXS['Cadeira extensora'],{fm:{i:'cadeira-extensora-fem',f:1,l:3,v:0,a:'',bg:'#0b0b0b'}});
