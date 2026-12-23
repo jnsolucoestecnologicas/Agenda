@@ -2292,3 +2292,4 @@ Object.assign(window.EXS['Agachamento hack'],{i:'agachamento-hack-seu',f:1,l:2,v
 Object.assign(window.EXS['Voador (peck deck)'],{i:'voador-seu',f:1,l:2,v:0,a:'',bg:'#181718'});
 Object.assign(window.EXS['Leg press 45°'],{i:'leg-press-seu',f:1,l:2,v:0,a:'',bg:'#0c0b0b'});
 Object.assign(window.EXS['Puxada alta na máquina'],{i:'puxada-maquina-seu',f:1,l:2,v:0,a:'',bg:'#0c0b0b'});
+Object.assign(window.EXS['Agachamento búlgaro'],{fm:{i:'bulgaro-fem',f:1,l:3,v:0,a:'',bg:'#0c0c0b'}});
