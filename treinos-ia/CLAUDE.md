@@ -23,7 +23,7 @@ O repositório é público: nunca coloque aqui senhas, e-mails, dados pessoais o
 ## Imagens dos exercícios
 - Campos: `i` nome do arquivo, `f` quantidade, `l:2` imagem do personagem do dono, `bg` cor da borda.
 - `fm:{...,l:3}` é a versão feminina. Aparece quando `prefs.corpo=='f'` (Ajustes, "Quem mostra os exercícios"). Sem ela, aparece a masculina.
-- Alguns nomes da ficha são apelidos (`ALIAS` em `app.js`), e `NOME` diz qual nome aparece na tela. Exemplos: Puxada alta = Puxada frontal; Tríceps no cabo = Tríceps na polia com barra; Voador = Voador (peck deck); Leg press = Leg press 45°; Crossover na polia alta = Crossover na polia. Em `incluir_imagem.py` use o original (o segundo).
+- Alguns nomes da ficha são apelidos (`ALIAS` em `app.js`), e `NOME` diz qual nome antigo vira qual na tela. O dono escolheu: Puxada frontal, Voador (peck deck), Tríceps na polia com barra, Leg press 45° e Crossover na polia alta (original: Crossover na polia). Em `incluir_imagem.py` use o nome original.
 - Antes de incluir, veja vários quadros do GIF para confirmar exercício, pegada e músculo em vermelho.
 
 ## Ferramentas (`ferramentas/`)
@@ -35,7 +35,7 @@ Precisam de Python com Pillow e numpy, Node e, nos testes, Playwright com Chrome
 
 Toda mudança em `app.js`, `exercicios.js` ou `index.html` precisa subir a versão em `sw.js` e nos `?v=` do `index.html`.
 
-## Situação em 24/12/2026 (versão 48)
+## Situação em 24/12/2026 (versão 49)
 - Imagens masculinas: todas as das fichas atuais prontas.
 - Imagens femininas: 18 de 20. Faltam Mesa flexora e Cadeira extensora unilateral.
 - Descanso alterado em um exercício vale para todos os treinos e para as próximas vezes.
