@@ -273,7 +273,8 @@ function lAtual(){const a=act(),c=$('lcs');if(!a||!c||c.dataset.c!=lChave(a)||!a
 /* leva a tela até o exercício da vez */
 const vai=()=>{const c=V.t=='live'&&V.i&&document.querySelector(`.lc[data-x="${V.i}"]`);c?c.scrollIntoView():scrollTo(0,0)};
 /* no bi-set, para com a série a marcar no meio da parte livre da tela, entre a barra de cima e a do descanso */
-const vaiSerie=()=>{const l=document.querySelector(`.lc[data-x="${V.i}"] .sl.cur`);if(!l)return vai();const q=l.getBoundingClientRect(),t=document.querySelector('.lt')?.getBoundingClientRect().height||0,k=$('dock'),b=innerHeight-(k.hidden?0:k.offsetHeight);scrollTo({top:Math.max(0,scrollY+q.top+q.height/2-(t+b)/2),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const marca=()=>document.querySelectorAll('.lc').forEach((c,i)=>c.querySelectorAll('.ln').forEach((l,j)=>l.classList.toggle('cur',i==V.i&&j==V.s))),
+vaiSerie=()=>{marca();const l=document.querySelector(`.lc[data-x="${V.i}"] .sl.cur`);if(!l)return vai();const q=l.getBoundingClientRect(),t=document.querySelector('.lt')?.getBoundingClientRect().height||0,k=$('dock'),b=innerHeight-(k.hidden?0:k.offsetHeight);scrollTo({top:Math.max(0,scrollY+q.top+q.height/2-(t+b)/2),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 /* o cartão tocado passa a ser o exercício da vez */
 function cartao(el,s){const c=el.closest?.('.lc');if(!c||V.t!='live')return;const i=+c.dataset.x,e=act()?.ex[i];if(!e)return;if(s!=null){V.i=i;V.s=s}else if(i!=V.i){V.i=i;V.s=Math.max(0,e.sets.findIndex(z=>!z.d))}}
 /* segurar um exercício abre a lista compacta para arrastar; soltar no lugar novo muda a ordem do treino de hoje */
@@ -562,7 +563,8 @@ addSet(){eA((a,x)=>{const l=x.sets.at(-1);x.sets.push({w:l.w,r:l.r,d:0,wu:0})})}
 outro(e){if(e.dataset.v==null)TR=null;outroDlg(e.dataset.v)},subst(e){const n=e.dataset.v;muda(mkEx(n,EX[n].g))},
 ir(e){const i=+e.dataset.i;eA(a=>{const v=a.ex[V.i];if(pend1(v))v.pu=1;a.at=a.ex[i].k},1);const n=act().ex[i];V.i=i;V.s=Math.max(0,n.sets.findIndex(z=>!z.d));shut();render();vai()},
 lSwap(){pickDlg('troca',{d:TR.d,i:TR.i})},
-rAdd(e){eA(a=>{if(a.rest){a.rest.end=Math.max(Date.now(),a.rest.end)+e.dataset.v*1e3;a.rest.tot=Math.max(a.rest.tot,(a.rest.end-Date.now())/1e3)}},1);tick()},rSkip(){rang=true;eA(a=>a.rest=null)},
+rAdd(e){eA(a=>{if(a.rest){a.rest.end=Math.max(Date.now(),a.rest.end)+e.dataset.v*1e3;a.rest.tot=Math.max(a.rest.tot,(a.rest.end-Date.now())/1e3)}},1);tick()},/* começar: volta ao exercício da vez, mesmo que a tela esteja em outro */
+rSkip(){rang=true;if(typing())document.activeElement.blur();eA(a=>a.rest=null,1);seek();render();vaiSerie()},
 discard(){const old=act();save('state','active'+P,null);shut();go('hoje');toast('Treino descartado.',()=>{saveA(old);V.t='live'})},fin(){finDlg()},
 recu(){const R=recup(),it={};R.forEach(x=>it[x.g]=x.p>=90?0:1-x.p/130);Corpo.g=pref().corpo||'m';dlg(head('Recuperação')+`<p class="sub">Quanto mais laranja, mais cansado.</p><div class="body" style="height:270px">${Corpo.svg(it)}</div><div class="rcs">${R.map(x=>`<div><span>${esc(x.g)}</span><b class="${x.p>=90?'bom':''}">${x.p>=90?'Pronto':faltaH(x.f)}</b><i><u class="${x.p>=90?'v':''}" style="width:${Math.max(3,x.p)}%"></u></i></div>`).join('')}</div><p class="sub" style="margin-top:14px">É uma estimativa: 3 dias para músculos grandes e 2 para os menores. Se estiver com dor, descanse mais.</p>`)},
 gfM(b){const c=b.closest('.gf');if(c.closest('#gfd'))V.gm=+b.dataset.v;c.outerHTML=graf(c.dataset.k,+b.dataset.v)},gfP(b){const c=b.closest('.gf');c.outerHTML=graf(c.dataset.k,+c.dataset.m,+b.dataset.v)},
@@ -595,7 +597,7 @@ const N={gk(v){V.gk=v;$('gfd').innerHTML=graf(v,V.gm||0)},dn:v=>{const d=clone(D
 xn:v=>edSave(x=>{if(v.trim())x.n=v.trim()}),xg:v=>edSave(x=>x.g=v),xr:v=>edSave(x=>x.r=v.trim()||'10'),xw:v=>edSave(x=>x.w=num(v)),xo:v=>edSave(x=>x.note=v),
 sd:v=>{if(v){const s=clone(D.sessions[SE]);s.date=v;save('sessions',SE,s)}},hw:(v,e)=>hs(e,'w',v),hr:(v,e)=>hs(e,'r',v)};
 document.addEventListener('input',e=>{const f=N[e.target.dataset?.i];if(f)f(e.target.value,e.target)});
-document.addEventListener('focusin',e=>{const q=e.target.dataset||{};if(/^s[wr]$/.test(q.i||'')){cartao(e.target,+q.s);document.querySelectorAll('.lc').forEach((c,i)=>c.querySelectorAll('.ln').forEach((l,j)=>l.classList.toggle('cur',i==V.i&&j==V.s)))}if(/^(sw|sr|hw|hr)$/.test(e.target.dataset?.i||''))setTimeout(()=>e.target.select?.(),0)});
+document.addEventListener('focusin',e=>{const q=e.target.dataset||{};if(/^s[wr]$/.test(q.i||'')){cartao(e.target,+q.s);marca()}if(/^(sw|sr|hw|hr)$/.test(e.target.dataset?.i||''))setTimeout(()=>e.target.select?.(),0)});
 const hot=window.claude?.hot,go0=d=>{if(d&&d.V)V={...V,...d.V};boot()};
 hot?.snapshot?.(()=>({V}));if(hot?.ready)hot.ready(go0);else go0(hot?.data);
 }
