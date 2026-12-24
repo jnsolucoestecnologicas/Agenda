@@ -31,15 +31,18 @@ async function espera(dono: string, n: number, fim: number) {
     const r = await fetch(Deno.env.get("SUPABASE_URL") + "/functions/v1/descanso", { method: "POST", headers: { "Content-Type": "application/json", "x-interno": (await chaves()).interno }, body: JSON.stringify({ dono, n, fim }) });
     await r.body?.cancel(); return;
   }
-  if (falta > 0) await dorme(falta);
+  /* confere, assina e cifra um pouco antes, para o envio sair na hora certa */
+  if (falta > 900) await dorme(falta - 900);
   const { data } = await db.from("avisos").update({ fim: null }).eq("user_id", dono).eq("n", n).not("fim", "is", null).select("sub,titulo,corpo,som");
   const a = data?.[0]; if (!a) return;
-  await envia(a.sub, { t: a.titulo, c: a.corpo, som: a.som });
+  await envia(a.sub, { t: a.titulo, c: a.corpo, som: a.som, f: a.sub.f }, fim);
 }
-async function envia(s: any, m: unknown) {
+async function envia(s: any, m: unknown, quando = 0) {
   const c = await chaves();
-  const r = await fetch(s.endpoint, { method: "POST", redirect: "manual", headers: { Authorization: await vapid(s.endpoint, c.publica, c.privada, CONTATO), "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", TTL: "90", Urgency: "high" }, body: await cifra(JSON.stringify(m), s.keys.p256dh, s.keys.auth) });
-  console.log("aviso", r.status, new URL(s.endpoint).hostname, r.ok ? "" : (await r.text()).slice(0, 200));
+  const pedido = { method: "POST", redirect: "manual", headers: { Authorization: await vapid(s.endpoint, c.publica, c.privada, CONTATO), "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", TTL: "90", Urgency: "high" }, body: await cifra(JSON.stringify(m), s.keys.p256dh, s.keys.auth) };
+  if (quando > Date.now()) await dorme(quando - Date.now());
+  const r = await fetch(s.endpoint, pedido as RequestInit);
+  console.log("aviso", r.status, quando ? Date.now() - quando : "", new URL(s.endpoint).hostname, r.ok ? "" : (await r.text()).slice(0, 200));
 }
 /* aviso do começo: 3 segundos depois da série, se o descanso ainda for o mesmo */
 async function comeco(dono: string, n: number, sub: unknown, ini: any) {
@@ -48,6 +51,7 @@ async function comeco(dono: string, n: number, sub: unknown, ini: any) {
   if (data) await envia(sub, { t: String(ini.t || "").slice(0, 80), c: String(ini.c || "").slice(0, 160), som: false });
 }
 Deno.serve(async (req) => {
+  const chegou = Date.now();
   if (req.method == "OPTIONS") return new Response(null, { headers: C });
   if (req.method != "POST") return R({ error: "metodo" }, 405);
   let b: any; try { b = JSON.parse((await req.text()).slice(0, 6000)); } catch { return R({ error: "pedido" }, 400); }
@@ -61,8 +65,8 @@ Deno.serve(async (req) => {
   if (b.acao == "marcar") {
     const em = +b.em, s = b.sub;
     if (!(em > 0 && em <= 900) || !s || !servidorOk(s.endpoint) || typeof s.keys?.p256dh != "string" || typeof s.keys?.auth != "string") return R({ error: "pedido" }, 400);
-    const fim = Date.now() + em * 1000;
-    const { data, error } = await db.rpc("aviso_grava", { p_user: user.id, p_n: n, p_fim: new Date(fim).toISOString(), p_sub: { endpoint: s.endpoint, keys: { p256dh: s.keys.p256dh, auth: s.keys.auth } }, p_titulo: String(b.titulo || "").slice(0, 80), p_corpo: String(b.corpo || "").slice(0, 160), p_som: !!b.som });
+    const fim = chegou + em * 1000;
+    const { data, error } = await db.rpc("aviso_grava", { p_user: user.id, p_n: n, p_fim: new Date(fim).toISOString(), p_sub: { endpoint: s.endpoint, keys: { p256dh: s.keys.p256dh, auth: s.keys.auth }, f: +b.f || 0 }, p_titulo: String(b.titulo || "").slice(0, 80), p_corpo: String(b.corpo || "").slice(0, 160), p_som: !!b.som });
     if (error) { console.error(error.message); return R({ error: "banco" }, 500); }
     if (data && b.ini && em > 15) EdgeRuntime.waitUntil(comeco(user.id, n, s, b.ini).catch((e) => console.error("falhou", e?.message)));
     if (data) EdgeRuntime.waitUntil(espera(user.id, n, fim).catch((e) => console.error("falhou", e?.message)));
