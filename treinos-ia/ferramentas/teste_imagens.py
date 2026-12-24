@@ -12,11 +12,11 @@ try:
     for a in['semconta','obOk']:
         if g.locator(f'[data-a={a}]').count(): g.click(f'[data-a={a}]');g.wait_for_timeout(400)
     g.wait_for_timeout(3000)
-    N="['Voador','Tríceps no cabo','Leg press unilateral','Tríceps francês com corda no cabo','Supino inclinado com barra','Rosca sentado com halteres'].map(n=>(T.fig({n})+T.thumb({n})).match(/ex\\/[^\"]+/g).join(' '))"
+    N="['Panturrilha sentado'].map(n=>(T.fig({n})+T.thumb({n})).match(/ex\\/[^\"]+/g).join(' '))"
     print('masc',g.evaluate(N))
     g.evaluate("T.go('conf')") if False else None
     g.evaluate("T.prf({corpo:'f'})");print('fem',g.evaluate(N))
-    g.evaluate("T.infoDlg('Voador','Peito','x')");g.wait_for_timeout(1500);g.screenshot(path='/tmp/s21.png')
+    g.evaluate("T.infoDlg('Panturrilha sentado','Peito','x')");g.wait_for_timeout(1500);g.screenshot(path='/tmp/s21.png')
     g.reload();g.wait_for_timeout(2500);print('reabriu',g.evaluate(N))
     b.close()
 finally: sv.kill()
