@@ -1,0 +1,22 @@
+import os as _o
+R=_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)));PK=_o.environ.get('PACOTES','/tmp/pacotes');_o.makedirs(PK,exist_ok=True)
+from playwright.sync_api import sync_playwright
+import subprocess,time
+sv=subprocess.Popen(['python3',R+'/ferramentas/servidor_teste.py']);time.sleep(1)
+J=open(R+'/app.js').read();k=J.rfind('}');J=J[:k]+';window.T={fig,thumb,infoDlg,go,prf};'+J[k:]
+try:
+  with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);g=b.new_context(viewport={'width':390,'height':844},service_workers='block').new_page();g.set_default_timeout(8000);g.on('pageerror',lambda e:print('ERR',e))
+    g.route('**/app.js*',lambda r:r.fulfill(body=J,content_type='text/javascript'))
+    g.goto('http://localhost:8123/#abc');g.wait_for_timeout(800)
+    for a in['semconta','obOk']:
+        if g.locator(f'[data-a={a}]').count(): g.click(f'[data-a={a}]');g.wait_for_timeout(400)
+    g.wait_for_timeout(3000)
+    N="['Voador','Tríceps no cabo','Leg press unilateral','Tríceps francês com corda no cabo','Supino inclinado com barra','Rosca sentado com halteres'].map(n=>(T.fig({n})+T.thumb({n})).match(/ex\\/[^\"]+/g).join(' '))"
+    print('masc',g.evaluate(N))
+    g.evaluate("T.go('conf')") if False else None
+    g.evaluate("T.prf({corpo:'f'})");print('fem',g.evaluate(N))
+    g.evaluate("T.infoDlg('Voador','Peito','x')");g.wait_for_timeout(1500);g.screenshot(path='/tmp/s21.png')
+    g.reload();g.wait_for_timeout(2500);print('reabriu',g.evaluate(N))
+    b.close()
+finally: sv.kill()

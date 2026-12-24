@@ -1,0 +1,51 @@
+# Treinos IA: guia para continuar o projeto
+
+Leia também `LEIA-ME.md` (endereços e banco) e `CREDITOS.md` (licenças das imagens antigas).
+O repositório é público: nunca coloque aqui senhas, e-mails, dados pessoais ou chaves privadas.
+
+## Regras do dono do app
+- Fale em português simples, sem termos técnicos. Ele usa só o celular e não quer fazer configuração.
+- Antes de uma mudança de tela ou função nova, mostre uma amostra e espere a aprovação. Ajuste pedido de forma direta pode ser feito.
+- GIF do personagem enviado para incluir vai direto para o exercício. Se ele só pediu para ver, não coloque no app.
+- Use as imagens dele exatamente como são. Só se completa a borda com a mesma cor do fundo.
+- Não use imagens de outros aplicativos.
+- Não retire nada do app sem ele pedir. Não mexa nos outros sites deste repositório.
+- Nunca peça nem digite senhas.
+- Mudanças em um lugar só por vez, para uma não atrapalhar a outra.
+
+## Como o app é feito
+- HTML, CSS e JavaScript puros, sem etapa de montagem.
+- `app.js`: telas e regras. `exercicios.js`: `window.EXS`, com todos os exercícios. `corpo.js`: mapa de músculos. `sw.js`: uso sem internet e atualização.
+- Dados no Supabase, tabela `registros` (`user_id, tipo, id, dados, apagado, atualizado`). `tipo='days'` são os treinos da ficha; `tipo='state'` guarda `active` (treino em andamento), `prefs` e `subs` (trocas só de hoje).
+- O app não troca de versão no meio de um treino. Fechar e abrir de novo atualiza sem perder as séries.
+- Existe também uma cópia como artefato no Claude, com as imagens em `pacotes/*.json` (`window.claude` indica esse modo). O `index.html` de lá é diferente: não envie o daqui por cima.
+
+## Imagens dos exercícios
+- Campos: `i` nome do arquivo, `f` quantidade, `l:2` imagem do personagem do dono, `bg` cor da borda.
+- `fm:{...,l:3}` é a versão feminina. Aparece quando `prefs.corpo=='f'` (Ajustes, "Quem mostra os exercícios"). Sem ela, aparece a masculina.
+- Alguns nomes da ficha são apelidos (`ALIAS` em `app.js`). Exemplos: Puxada alta = Puxada frontal; Tríceps no cabo = Tríceps na polia com barra; Voador = Voador (peck deck); Leg press = Leg press 45°; Crossover no cabo alto = Crossover na polia.
+- Antes de incluir, veja vários quadros do GIF para confirmar exercício, pegada e músculo em vermelho.
+
+## Ferramentas (`ferramentas/`)
+Precisam de Python com Pillow e numpy, Node e, nos testes, Playwright com Chrome.
+1. `python3 ferramentas/incluir_imagem.py "Nome do exercício" arquivo.gif nome-curto [f]`: inclui a imagem (`f` = feminina). Nomes usados: `...-seu` e `...-fem`.
+2. `bash ferramentas/lancar.sh "mensagem" "Exercício 1" "Exercício 2"`: sobe a versão, testa e **envia para o ar**.
+3. `python3 ferramentas/gerar_pacotes.py`: refaz os pacotes de imagem do artefato em `/tmp/pacotes` (ou na pasta da variável `PACOTES`).
+4. `teste_descanso.py` e `teste_imagens.py`: testes no navegador, com contas de mentira (`servidor_teste.py`).
+
+Toda mudança em `app.js`, `exercicios.js` ou `index.html` precisa subir a versão em `sw.js` e nos `?v=` do `index.html`.
+
+## Situação em 24/12/2026 (versão 46)
+- Imagens masculinas: todas as das fichas atuais prontas.
+- Imagens femininas: 18 de 20. Faltam Mesa flexora e Cadeira extensora unilateral.
+- Descanso alterado em um exercício vale para todos os treinos e para as próximas vezes.
+
+### Imagens que vale refazer
+- Masculinas: Tríceps com pegada supinada (palma para cima), Encolhimento por trás (braço esticado), Rosca alternada (vermelho no braço que sobe), Rosca martelo (sem vermelho), Flexora ajoelhado e Mesa flexora (vermelho na parte de trás da coxa), Cadeira abdutora (vermelho na lateral do glúteo).
+- Femininas: Supino reto (cabeça fora do banco), Cadeira extensora, Prancha e Corrida (vermelho).
+
+### Combinado, ainda não feito
+- Escolha de Feminino ou Masculino no cadastro: mostrar amostra antes.
+- Seis ideias para lembrar ao dono depois das imagens: sugestão de carga, gráfico por exercício, resumo ao terminar, calculadora de anilhas, recuperação muscular e peso do corpo.
+- Testar um cadastro real do começo ao fim e o app em um iPhone.
+- Copiar os tempos de descanso de A, B e C para D, E e F: perguntado, sem resposta.
