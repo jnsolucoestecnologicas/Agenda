@@ -268,6 +268,8 @@ function lAtual(){const a=act(),c=$('lcs');if(!a||!c||c.dataset.c!=lChave(a)||!a
   c.querySelectorAll('.lb').forEach((b,i)=>{b.parentNode.classList.toggle('fe',!pend1(a.ex[i]));if(LB[i]!=o[i]||b.contains(document.activeElement))b.innerHTML=LB[i]});return true}
 /* leva a tela até o exercício da vez */
 const vai=()=>{const c=V.t=='live'&&V.i&&document.querySelector(`.lc[data-x="${V.i}"]`);c?c.scrollIntoView():scrollTo(0,0)};
+/* no bi-set, para com a série a marcar no meio da parte livre da tela, entre a barra de cima e a do descanso */
+const vaiSerie=()=>{const l=document.querySelector(`.lc[data-x="${V.i}"] .sl.cur`);if(!l)return vai();const q=l.getBoundingClientRect(),t=document.querySelector('.lt')?.getBoundingClientRect().height||0,k=$('dock'),b=innerHeight-(k.hidden?0:k.offsetHeight);scrollTo({top:Math.max(0,scrollY+q.top+q.height/2-(t+b)/2),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 /* o cartão tocado passa a ser o exercício da vez */
 function cartao(el,s){const c=el.closest?.('.lc');if(!c||V.t!='live')return;const i=+c.dataset.x,e=act()?.ex[i];if(!e)return;if(s!=null){V.i=i;V.s=s}else if(i!=V.i){V.i=i;V.s=Math.max(0,e.sets.findIndex(z=>!z.d))}}
 /* segurar um exercício abre a lista compacta para arrastar; soltar no lugar novo muda a ordem do treino de hoje */
@@ -545,11 +547,11 @@ ck(b){if(b?.dataset.s!=null)V.s=+b.dataset.s;arm();let nx=null;const a0=act();if
   let sem=0,fz=null;
   eA((a,x)=>{const s=x.sets[V.s];s.d=s.d?0:1;a.rest=null;if(!s.d)return;s.t=Date.now();if(s.r==null)s.r=faixa(x)[0];x.pu=0;fz=recorde(x,s);
     const j=x.sets.findIndex(z=>!z.d),pr=a.ex[V.i-1],ps=a.ex[V.i+1];
-    if(x.bs&&ps&&pend1(ps)){nx=[V.i+1,ps.sets.findIndex(z=>!z.d)];sem=1}
-    else if(pr?.bs&&pend1(pr))nx=[V.i-1,pr.sets.findIndex(z=>!z.d)];
+    if(x.bs&&ps&&pend1(ps)){nx=[V.i+1,ps.sets.findIndex(z=>!z.d),1];sem=1}
+    else if(pr?.bs&&pend1(pr))nx=[V.i-1,pr.sets.findIndex(z=>!z.d),1];
     else if(j>=0){nx=[V.i,j];if(x.sets[j].dp)sem=1}else{const ord=a.ex.map((_,i)=>(V.i+1+i)%a.ex.length).filter(i=>pend1(a.ex[i])),o=ord.find(i=>a.ex[i].pu)??ord[0];if(o!=null)nx=[o,a.ex[o].sets.findIndex(z=>!z.d)]}
     if(nx)a.at=a.ex[nx[0]].k;if(nx&&x.rest&&!sem)a.rest={end:Date.now()+x.rest*1e3,tot:x.rest}},1);if(fz)festa(fz);
-  if(nx){const mv=nx[0]!=V.i;[V.i,V.s]=nx;render();if(mv)vai()}else{render();if(act().ex.every(x=>x.sets.every(z=>z.d)))finDlg(1)}},
+  if(nx){const mv=nx[0]!=V.i,bi=mv&&nx[2];[V.i,V.s]=nx;render();if(bi)vaiSerie();else if(mv)vai()}else{render();if(act().ex.every(x=>x.sets.every(z=>z.d)))finDlg(1)}},
 addSet(){eA((a,x)=>{const l=x.sets.at(-1);x.sets.push({w:l.w,r:l.r,d:0,wu:0})})},delSet(){eA((a,x)=>{x.sets.pop()})},
 outro(e){if(e.dataset.v==null)TR=null;outroDlg(e.dataset.v)},subst(e){const n=e.dataset.v;muda(mkEx(n,EX[n].g))},
 ir(e){const i=+e.dataset.i;eA(a=>{const v=a.ex[V.i];if(pend1(v))v.pu=1;a.at=a.ex[i].k},1);const n=act().ex[i];V.i=i;V.s=Math.max(0,n.sets.findIndex(z=>!z.d));shut();render();vai()},
