@@ -36,7 +36,7 @@ Precisam de Python com Pillow e numpy, Node e, nos testes, Playwright com Chrome
 
 Toda mudança em `app.js`, `exercicios.js` ou `index.html` precisa subir a versão em `sw.js` e nos `?v=` do `index.html`.
 
-## Situação em 24/12/2026 (versão 53)
+## Situação em 24/12/2026 (versão 54)
 - Imagens masculinas: todas as das fichas atuais prontas.
 - Imagens femininas: 18 de 20. Faltam Mesa flexora e Cadeira extensora unilateral.
 - Descanso alterado em um exercício vale para todos os treinos e para as próximas vezes.
@@ -47,6 +47,6 @@ Toda mudança em `app.js`, `exercicios.js` ou `index.html` precisa subir a vers�
 
 ### Combinado, ainda não feito
 - Escolha de Feminino ou Masculino no cadastro: mostrar amostra antes.
-- Das seis ideias, entraram na versão 47: sugestão de carga (`suge`, `sugeH`), gráfico por exercício (`graf`, `gfSec`), resumo ao terminar (`resumo`), recuperação muscular (`recup`) e peso do corpo (`pesoSec`, guardado em `state/peso`). O gráfico está em teste: o dono vai dizer se fica. A calculadora de anilhas ele não quis.
+- Das seis ideias, entraram na versão 47: sugestão de carga (`suge`, `sugeH`; `poeSu` já preenche a última série, em laranja), gráfico por exercício (`graf`, `gfSec`), resumo ao terminar (`resumo`), recuperação muscular (`recup`) e peso do corpo (`pesoSec`, guardado em `state/peso`). O gráfico está em teste: o dono vai dizer se fica. A calculadora de anilhas ele não quis.
 - Testar um cadastro real do começo ao fim e o app em um iPhone.
 - Copiar os tempos de descanso de A, B e C para D, E e F: perguntado, sem resposta.

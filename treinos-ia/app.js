@@ -144,8 +144,13 @@ function dica(e,m){const x=prox(e);if(!m)return x;const un=UN[e.u],d=m.t>1?`Méd
 /* sugestão de carga: olha as séries mais pesadas do último treino. No mergulho assistido, menos peso é mais difícil */
 function suge(e){if(e.u!='reps')return null;const W=work(hist(e.k,1)[0]?.e||{sets:[]}).filter(z=>z.w);if(!W.length)return null;const aj=/^mergulho assistido/.test(e.k),[,hi]=faixa(e),ps=pref().step,m=Math[aj?'min':'max'](...W.map(z=>z.w)),t=W.filter(z=>z.w==m),
   st=ps!=2.5?ps:m<10?1:m<40?2:m<120?5:10,n=Math.max(0,Math.round((aj?m-st:m+st)*100)/100);return{m,n,hi,aj,up:t.every(z=>(z.r||0)>=hi),f:t.map(z=>z.r||0)}}
-function sugeH(e,i){const g=suge(e),u=e.sets.at(-1);if(!g?.up||!pend1(e)||u.d||u.wu)return'';const ok=e.us;
-  return`<div class="sug"><b>${ok?`Última série com ${fmt(ok.n)} kg`:g.aj?`Hora de diminuir a ajuda: ${fmt(g.n)} kg na última série`:`Hora de subir: ${fmt(g.n)} kg na última série`}</b><p>${ok?`Faça de ${faixa(e)[0]} a ${g.hi} repetições. Se pesar demais, volte para ${fmt(ok.w)} kg.`:`Você fez ${g.f.join(' e ').replace(/ e (?=.* e )/g,', ')} repetições com ${fmt(g.m)} kg, e o alvo é até ${g.hi}.`}</p><button class="btn ${ok?'':'pri'}" data-a="sugeU" data-v="${i}">${ok?'Desfazer':`Usar ${fmt(g.n)} kg`}</button></div>`}
+/* repetições que devem sair com a carga nova, pelo que foi feito com a anterior, dentro do alvo */
+const sugeR=(e,g)=>{const[lo,hi]=faixa(e);return g.aj?lo:Math.max(lo,Math.min(hi,Math.round((g.m*(1+Math.min(...g.f)/30)/g.n-1)*30)))};
+/* a última série já vem com a sugestão, em laranja; su guarda o que estava antes */
+function poeSu(e,forca){if(e.si&&!forca)return e;e.si=1;const g=suge(e),z=e.sets.at(-1);if(!g?.up||!z||z.d||z.wu||z.dp||(!forca&&z.w!=null&&(g.aj?z.w<=g.n:z.w>=g.n)))return e;z.su={w:z.w,r:z.r,n:g.n};z.w=g.n;z.r=sugeR(e,g);return e}
+const emSu=z=>!!z?.su&&z.w==z.su.n;
+function sugeH(e,i){const g=suge(e),u=e.sets.at(-1);if(!g?.up||!u||u.d||u.wu)return'';const on=emSu(u);
+  return`<div class="sug"><b>${on?'Em laranja, a sugestão: ':g.aj?'Hora de diminuir a ajuda: ':'Hora de subir: '}${fmt(g.n)} kg na última série</b><p>Você fez ${g.f.join(' e ').replace(/ e (?=.* e )/g,', ')} repetições com ${fmt(g.m)} kg, e o alvo é até ${g.hi}.</p>${on&&u.su.w==null?'':`<button class="btn ${on?'':'pri'}" data-a="sugeU" data-v="${i}">${on?`Voltar para ${fmt(u.su.w)} kg`:`Usar ${fmt(g.n)} kg`}</button>`}</div>`}
 /* ---------- ilustrações ---------- */
 const UI={},PED={},VAZ='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 /* dentro do Claude as imagens vêm em pacotes por músculo; no app instalado, cada uma é um arquivo */
@@ -256,7 +261,7 @@ function lCorpo(e,i){const H=hist(e.k,3).reverse(),x=e.sg||dica(e,media(e)),c=e.
   return`<h2>${esc(e.n)}</h2><span class="tra">${mi(mus(e)[0])}${esc(trab(e))}</span>${e.pu&&!feito?'<p class="up" style="font-weight:600">Você deixou este para depois</p>':''}${e.bs&&act().ex[i+1]?`<p class="bsx">Bi-set com ${esc(act().ex[i+1].n)}: sem descanso entre os dois</p>`:i&&act().ex[i-1]?.bs?`<p class="bsx">Bi-set com ${esc(act().ex[i-1].n)}${bsRest(act().ex[i-1],e)?`: depois dos dois, descanso de ${mmss(bsRest(act().ex[i-1],e))}`:''}</p>`:''}
   <div class="row"><button class="az grow" data-a="mDesc">${I(REL)}${tempo(e.rest)}${IC.r}</button><button class="rd" data-a="mEx" aria-label="Opções de ${esc(e.n)}">${PTS}</button></div>
   ${sugeH(e,i)}<div class="sl hd ${c?'c':''}"><span></span><span class="ut">Últimos 3 treinos</span><span class="hg">Hoje</span></div><div class="sl hd h2 ${c?'c':''}"><span>Nº</span>${H.map((h,q)=>`<span class="${q==2?'u':''}">${h?d2(h.d):'–'}</span>`).join('')}${c?'':'<span>kg</span>'}<span>${UN[e.u]}</span><span>Feito</span></div>
-  ${e.sets.map((s,j)=>{const k=`${s.wu?'aquecimento':s.dp?'drop set':'série '+(j+1)} de ${esc(e.n)}`,ant=H.map((h,q)=>{const l=h?.e.sets[j];return`<span class="pa ${q==2?'u':''}">${l?`${l.w?`<b class="${fmt(l.w).length>4?'lg':''}">${fmt(l.w)}<small>kg</small></b>`:''}<i>${l.r??'–'}${e.u=='reps'?'x':' '+UN[e.u]}</i>`:'–'}</span>`}).join('');if(!s.wu)n++;return`<div class="sl ln ${c?'c':''} ${i==V.i&&j==V.s&&!feito?'cur':''} ${s.d?'dn':''}"><button class="tp ${s.wu?'aq':s.dp?'dp':''}" data-a="tipo" data-v="${i}" data-s="${j}" aria-label="Tipo da ${k}: ${s.wu?'aquecimento':s.dp?'drop set':'normal'}. Toque para trocar">${s.wu?'A':s.dp?'D':n}</button>${ant}${c?'':`<input id="iw${i}_${j}" data-i="sw" data-s="${j}" inputmode="decimal" autocomplete="off" value="${fmt(s.w)}" placeholder="0" aria-label="Carga em kg, ${k}">`}<input id="ir${i}_${j}" data-i="sr" data-s="${j}" inputmode="numeric" autocomplete="off" value="${s.r??''}" placeholder="0" aria-label="${UN[e.u]}, ${k}"><button class="ok" data-a="ck" data-s="${j}" aria-pressed="${!!s.d}" aria-label="${s.d?'Desmarcar':'Concluir'} ${k}">${I(OK)}</button></div>`}).join('')}
+  ${e.sets.map((s,j)=>{const k=`${s.wu?'aquecimento':s.dp?'drop set':'série '+(j+1)} de ${esc(e.n)}`,ant=H.map((h,q)=>{const l=h?.e.sets[j];return`<span class="pa ${q==2?'u':''}">${l?`${l.w?`<b class="${fmt(l.w).length>4?'lg':''}">${fmt(l.w)}<small>kg</small></b>`:''}<i>${l.r??'–'}${e.u=='reps'?'x':' '+UN[e.u]}</i>`:'–'}</span>`}).join('');if(!s.wu)n++;return`<div class="sl ln ${c?'c':''} ${i==V.i&&j==V.s&&!feito?'cur':''} ${s.d?'dn':emSu(s)?'su':''}"><button class="tp ${s.wu?'aq':s.dp?'dp':''}" data-a="tipo" data-v="${i}" data-s="${j}" aria-label="Tipo da ${k}: ${s.wu?'aquecimento':s.dp?'drop set':'normal'}. Toque para trocar">${s.wu?'A':s.dp?'D':n}</button>${ant}${c?'':`<input id="iw${i}_${j}" data-i="sw" data-s="${j}" inputmode="decimal" autocomplete="off" value="${fmt(s.w)}" placeholder="0" aria-label="Carga em kg, ${k}">`}<input id="ir${i}_${j}" data-i="sr" data-s="${j}" inputmode="numeric" autocomplete="off" value="${s.r??''}" placeholder="0" aria-label="${UN[e.u]}, ${k}"><button class="ok" data-a="ck" data-s="${j}" aria-pressed="${!!s.d}" aria-label="${s.d?'Desmarcar':'Concluir'} ${k}">${I(OK)}</button></div>`}).join('')}
   <div class="row" style="gap:8px;margin-top:10px"><button class="btn grow" data-a="addSet">+ Série</button>${e.sets.length>1?'<button class="btn grow" data-a="delSet">− Série</button>':''}</div>
   <p class="md ${x.t=='up'?'go':''}"><b>${x.h}.</b> ${dd}${e.note?`<br>Nota: ${esc(e.note)}`:''}</p>`}
 function lArruma(a){V.i=Math.max(0,Math.min(V.i,a.ex.length-1));const e=a.ex[V.i];if(e)V.s=Math.max(0,Math.min(V.s,e.sets.length-1));LB=a.ex.map(lCorpo)}
@@ -316,8 +321,8 @@ function dock(){const k=$('dock'),a=act(),e=a?.ex[V.i];k.hidden=V.t!='live'||!e;
   k.hidden=true}
 function saveA(a){save('state','active'+P,{...a,p:P})}
 function mkLive(e,q){const m=media(e,q>0?q:0),x=prox(e),sg=dica(e,m);
-  if(m)return{...e,s:m.n,sg,sets:m.S.map(z=>({...z,d:0,wu:0}))};
-  return{...e,sg,sets:Array.from({length:Math.max(1,q>0?q:e.s)},()=>({w:x.w,r:x.r??null,d:0,wu:0}))}}
+  if(m)return poeSu({...e,si:0,s:m.n,sg,sets:m.S.map(z=>({...z,d:0,wu:0}))});
+  return poeSu({...e,si:0,sg,sets:Array.from({length:Math.max(1,q>0?q:e.s)},()=>({w:x.w,r:x.r??null,d:0,wu:0}))})}
 function seek(){const a=act();if(!a)return;let i=a.ex.findIndex(e=>e.k==a.at&&pend1(e));if(i<0)i=a.ex.findIndex(pend1);V.i=Math.max(0,i);V.s=Math.max(0,a.ex[V.i]?.sets.findIndex(s=>!s.d)??0)}
 /* cronômetro */
 let ac=null,rang=true;
@@ -491,7 +496,7 @@ function iniciar(id,i){const a=act(),d=D.days[id],n=a?a.ex.reduce((k,e)=>k+e.set
   const fo=pulo(id),sb=subsDe(id),T0=d.ex.filter(e=>!fo.includes(e.id)),q=Math.max(0,T0.indexOf(d.ex[i])),T=T0.map(e=>sb[e.id]||e);if(!T.length)return;arm();saveA({dayId:id,name:d.n,start:Date.now(),at:T[q].k,ex:T.map(e=>mkLive(e)),rest:null});V.pk=null;wake();go('live',{i:q,s:0})}
 /* a ficha antiga chamava o treino de pernas de "Corpo inteiro" */
 /* troca nos treinos guardados os nomes que mudaram */
-function nomes(){const f=e=>NOME[e.n],m=o=>{const c=clone(o);c.ex.forEach(e=>{if(f(e))e.n=NOME[e.n]});return c};for(const t of['days','sessions'])Object.entries(D[t]).forEach(([id,o])=>{if(o.ex?.some(f))save(t,id,m(o))});const a=act();if(a?.ex.some(f))saveA(m(a))}
+function nomes(){const f=e=>NOME[e.n],m=o=>{const c=clone(o);c.ex.forEach(e=>{if(f(e))e.n=NOME[e.n]});return c};for(const t of['days','sessions'])Object.entries(D[t]).forEach(([id,o])=>{if(o.ex?.some(f))save(t,id,m(o))});let a=act();if(a?.ex.some(f))saveA(m(a));a=act();if(a?.ex.some(e=>e.si==null)){a=clone(a);a.ex.forEach(e=>poeSu(e));saveA(a)}}
 function nomePernas(){days().forEach(d=>{const f='carga:pernas:'+d.id;if(LS.get(f))return;LS.set(f,1);if(d.n=='Corpo inteiro'&&d.ex.some(e=>/^Agachamento hack/.test(e.n))&&d.ex.some(e=>/^Rosca de punho/.test(e.n))){const{id,...o}=d;save('days',id,{...o,n:'Pernas'});const a=act();if(a&&a.dayId==id)saveA({...a,name:'Pernas'})}})}
 const A={
 histo(){go('evo');$('hst')?.scrollIntoView()},volta(){V.pk=null;shut();A.live()},retry(){if(db&&me)listen();else boot()},semconta(){LS.set('carga:inicio',1);go('hoje')},conta(e){contaDlg(e.dataset.v)},
@@ -560,7 +565,7 @@ ir(e){const i=+e.dataset.i;eA(a=>{const v=a.ex[V.i];if(pend1(v))v.pu=1;a.at=a.ex
 lSwap(){pickDlg('troca',{d:TR.d,i:TR.i})},
 rAdd(e){eA(a=>{if(a.rest){a.rest.end=Math.max(Date.now(),a.rest.end)+e.dataset.v*1e3;a.rest.tot=Math.max(a.rest.tot,(a.rest.end-Date.now())/1e3)}},1);tick()},rSkip(){rang=true;eA(a=>a.rest=null)},
 discard(){const old=act();save('state','active'+P,null);shut();go('hoje');toast('Treino descartado.',()=>{saveA(old);V.t='live'})},fin(){finDlg()},
-sugeU(b){const i=+b.dataset.v;eA(a=>{const e=a.ex[i],g=suge(e),z=e.sets.at(-1);if(e.us){z.w=e.us.w;z.r=e.us.r;delete e.us}else if(g){e.us={w:z.w,r:z.r,n:g.n};z.w=g.n;z.r=faixa(e)[0]}})},
+sugeU(b){const i=+b.dataset.v;eA(a=>{const e=a.ex[i],z=e.sets.at(-1);if(emSu(z)){z.w=z.su.w;z.r=z.su.r;delete z.su}else poeSu(e,1)})},
 recu(){const R=recup(),it={};R.forEach(x=>it[x.g]=x.p>=90?0:1-x.p/130);Corpo.g=pref().corpo||'m';dlg(head('Recuperação')+`<p class="sub">Quanto mais laranja, mais cansado.</p><div class="body" style="height:270px">${Corpo.svg(it)}</div><div class="rcs">${R.map(x=>`<div><span>${esc(x.g)}</span><b class="${x.p>=90?'bom':''}">${x.p>=90?'Pronto':faltaH(x.f)}</b><i><u class="${x.p>=90?'v':''}" style="width:${Math.max(3,x.p)}%"></u></i></div>`).join('')}</div><p class="sub" style="margin-top:14px">É uma estimativa: 3 dias para músculos grandes e 2 para os menores. Se estiver com dor, descanse mais.</p>`)},
 gfM(b){const c=b.closest('.gf');if(c.closest('#gfd'))V.gm=+b.dataset.v;c.outerHTML=graf(c.dataset.k,+b.dataset.v)},gfP(b){const c=b.closest('.gf');c.outerHTML=graf(c.dataset.k,+c.dataset.m,+b.dataset.v)},
 psD(b){const i=$('psv');i.value=fmt(Math.max(20,Math.min(400,Math.round(((num(i.value)||70)+.1*b.dataset.d)*10)/10)))},psP(b){V.ps=+b.dataset.v;render()},
