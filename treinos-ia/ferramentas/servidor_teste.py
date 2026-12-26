@@ -11,7 +11,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def do_GET(s):
         p=U.urlparse(s.path);q=U.parse_qs(p.query)
         if p.path=='/config.js':
-            b=b"window.CARGA={url:location.origin,chave:'k',codigo:true}";s.send_response(200);s.send_header('Content-Type','text/javascript');s.end_headers();s.wfile.write(b);return
+            b=b"window.CARGA={url:location.origin,chave:'k',codigo:true,email:false}";s.send_response(200);s.send_header('Content-Type','text/javascript');s.end_headers();s.wfile.write(b);return
         if p.path=='/rest/v1/registros':
             r=sorted([x for (u,_,_),x in ROWS.items() if u==s.uid()],key=lambda x:x['atualizado'])
             if 'atualizado' in q: r=[x for x in r if x['atualizado']>=q['atualizado'][0][4:].replace('Z','000')]
@@ -19,6 +19,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         return super().do_GET()
     def do_PUT(s):
         b=json.loads(s.rfile.read(int(s.headers.get('Content-Length',0))) or b'{}');u=next((u for u in USERS.values() if u['id']==s.uid()),None)
+        if s.path=='/auth/v1/user' and u and u['pw']==b['password']: return s.j(422,{'error_code':'same_password'})
         if s.path=='/auth/v1/user' and u: u['pw']=b['password'];return s.j(200,{})
         return s.j(401,{})
     def do_POST(s):
@@ -34,6 +35,13 @@ class H(http.server.SimpleHTTPRequestHandler):
             u=USERS.get(b['email']);c=re.sub('[^A-Z0-9]','',b['codigo'].upper())
             if not u or not u.get('cod') or u['cod']!=c: return s.j(400,{'error_code':'codigo_invalido'})
             u['pw']=b['password'];u['cod']=None;return s.j(200,{'ok':True})
+        if p=='/auth/v1/recover':
+            if b['email'] in USERS: USERS[b['email']]['tok']='123456'
+            return s.j(200,{})
+        if p=='/auth/v1/verify':
+            u=USERS.get(b['email'])
+            if not u or not u.get('tok') or u['tok']!=b['token']: return s.j(403,{'error_code':'otp_expired'})
+            u['tok']=None;return s.j(200,s.ses(b['email']))
         if p=='/auth/v1/token':
             u=USERS.get(b.get('email'))
             return s.j(200,s.ses(b['email'])) if u and u['pw']==b['password'] else s.j(400,{'error_code':'invalid_credentials'})
