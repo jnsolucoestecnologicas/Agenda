@@ -10,7 +10,8 @@ try:
     g.route('**/app.js*',lambda r:r.fulfill(body=J,content_type='text/javascript'))
     g.goto('http://localhost:8123/#abc');g.wait_for_timeout(800)
     if g.locator('[data-a=conta][data-v=novo]').count():
-        g.click('[data-a=conta][data-v=novo]');g.fill('#cn','Teste');g.fill('#ce','teste%d@teste.com'%time.time_ns());g.fill('#cs','teste-12345');g.click('.sx[data-v=m]');g.click('#cb');g.wait_for_selector('.ini',state='detached');g.wait_for_timeout(500)
+        g.click('[data-a=conta][data-v=novo]');g.fill('#cn','Teste');g.fill('#ce','teste%d@teste.com'%time.time_ns());g.fill('#cs','teste-12345');g.click('.sx[data-v=m]');g.click('#cb');g.wait_for_selector('.ini',state='detached');g.wait_for_timeout(700)
+        if g.locator('#dl [data-a=close].pri').count(): g.click('#dl [data-a=close].pri')
     for a in['obOk']:
         if g.locator(f'[data-a={a}]').count(): g.click(f'[data-a={a}]');g.wait_for_timeout(400)
     g.wait_for_timeout(3000)

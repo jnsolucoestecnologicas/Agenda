@@ -66,3 +66,42 @@ language sql security definer set search_path = '' as $$
 $$;
 revoke all on function public.aviso_grava(uuid, bigint, timestamptz, jsonb, text, text, boolean) from public, anon, authenticated;
 grant execute on function public.aviso_grava(uuid, bigint, timestamptz, jsonb, text, text, boolean) to service_role;
+
+-- Recuperação de senha por código. Só a função "recuperar" (service_role) lê e grava.
+create table public.recuperacao (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  hash text not null,
+  criado timestamptz not null default now()
+);
+create table public.recuperacao_tentativas (email_hash text not null, quando timestamptz not null default now());
+create index recuperacao_tentativas_i on public.recuperacao_tentativas (email_hash, quando);
+alter table public.recuperacao enable row level security;
+alter table public.recuperacao_tentativas enable row level security;
+revoke all on public.recuperacao, public.recuperacao_tentativas from public, anon, authenticated;
+
+create function public.recuperacao_grava(p_user uuid, p_hash text) returns void
+language sql security definer set search_path = '' as $$
+  insert into public.recuperacao (user_id, hash) values (p_user, p_hash)
+  on conflict (user_id) do update set hash = excluded.hash, criado = now();
+$$;
+-- Conta a tentativa e devolve sempre uma linha: até 10 por e-mail em uma hora.
+create function public.recuperacao_busca(p_email text) returns table (user_id uuid, hash text, bloqueado boolean)
+language plpgsql security definer set search_path = '' as $$
+declare v text := md5(lower(p_email)); n bigint;
+begin
+  delete from public.recuperacao_tentativas t where t.quando < now() - interval '1 day';
+  select count(*) into n from public.recuperacao_tentativas t where t.email_hash = v and t.quando > now() - interval '1 hour';
+  if n >= 10 then return query select null::uuid, null::text, true; return; end if;
+  insert into public.recuperacao_tentativas (email_hash) values (v);
+  return query select r.user_id, r.hash, false from (select 1) x
+    left join auth.users u on lower(u.email) = lower(p_email)
+    left join public.recuperacao r on r.user_id = u.id limit 1;
+end $$;
+-- Depois da troca: o código usado some e as sessões abertas terminam.
+create function public.recuperacao_usa(p_user uuid) returns void
+language sql security definer set search_path = '' as $$
+  delete from public.recuperacao where user_id = p_user;
+  delete from auth.sessions where user_id = p_user;
+$$;
+revoke all on function public.recuperacao_grava(uuid, text), public.recuperacao_busca(text), public.recuperacao_usa(uuid) from public, anon, authenticated;
+grant execute on function public.recuperacao_grava(uuid, text), public.recuperacao_busca(text), public.recuperacao_usa(uuid) to service_role;

@@ -11,17 +11,29 @@ class H(http.server.SimpleHTTPRequestHandler):
     def do_GET(s):
         p=U.urlparse(s.path);q=U.parse_qs(p.query)
         if p.path=='/config.js':
-            b=b"window.CARGA={url:location.origin,chave:'k'}";s.send_response(200);s.send_header('Content-Type','text/javascript');s.end_headers();s.wfile.write(b);return
+            b=b"window.CARGA={url:location.origin,chave:'k',codigo:true}";s.send_response(200);s.send_header('Content-Type','text/javascript');s.end_headers();s.wfile.write(b);return
         if p.path=='/rest/v1/registros':
             r=sorted([x for (u,_,_),x in ROWS.items() if u==s.uid()],key=lambda x:x['atualizado'])
             if 'atualizado' in q: r=[x for x in r if x['atualizado']>=q['atualizado'][0][4:].replace('Z','000')]
             o=int(q['offset'][0]);return s.j(200,r[o:o+500])
         return super().do_GET()
+    def do_PUT(s):
+        b=json.loads(s.rfile.read(int(s.headers.get('Content-Length',0))) or b'{}');u=next((u for u in USERS.values() if u['id']==s.uid()),None)
+        if s.path=='/auth/v1/user' and u: u['pw']=b['password'];return s.j(200,{})
+        return s.j(401,{})
     def do_POST(s):
         b=json.loads(s.rfile.read(int(s.headers.get('Content-Length',0))) or b'{}');p=s.path.split('?')[0]
         if p=='/functions/v1/criar-conta':
             if b['email'] in USERS: return s.j(422,{'error_code':'email_exists'})
             USERS[b['email']]={'id':f'u{len(USERS)+1}','pw':b['password'],'nome':b['nome']};return s.j(200,{'ok':True})
+        if p=='/functions/v1/recuperar':
+            if b['acao']=='gerar':
+                u=next((u for u in USERS.values() if u['id']==s.uid()),None)
+                if not u: return s.j(401,{'error_code':'sem_sessao'})
+                u['cod']='ABCD2345EFG%d'%(2+len(u.get('cods',[]))%8);u.setdefault('cods',[]).append(1);return s.j(200,{'codigo':u['cod']})
+            u=USERS.get(b['email']);c=re.sub('[^A-Z0-9]','',b['codigo'].upper())
+            if not u or not u.get('cod') or u['cod']!=c: return s.j(400,{'error_code':'codigo_invalido'})
+            u['pw']=b['password'];u['cod']=None;return s.j(200,{'ok':True})
         if p=='/auth/v1/token':
             u=USERS.get(b.get('email'))
             return s.j(200,s.ses(b['email'])) if u and u['pw']==b['password'] else s.j(400,{'error_code':'invalid_credentials'})

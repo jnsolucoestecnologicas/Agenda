@@ -36,7 +36,7 @@ Precisam de Python com Pillow e numpy, Node e, nos testes, Playwright com Chrome
 
 Toda mudança em `app.js`, `exercicios.js` ou `index.html` precisa subir a versão em `sw.js` e nos `?v=` do `index.html`.
 
-## Situação em 26/12/2026 (versão 62)
+## Situação em 26/12/2026 (versão 63)
 - Imagens masculinas: todas as das fichas atuais prontas.
 - Imagens femininas: as 20 da ficha estão prontas.
 - Descanso alterado em um exercício vale para todos os treinos e para as próximas vezes.
@@ -47,7 +47,9 @@ Toda mudança em `app.js`, `exercicios.js` ou `index.html` precisa subir a vers�
 
 ### Combinado, ainda não feito
 - Feminino ou Masculino no cadastro: feito na versão 61 (`sexo`, grava `prefs.corpo`). A boas-vindas usa o Agachamento livre dele.
-- O app só funciona com conta (versão 62). Quem usava sem conta leva os treinos do aparelho ao criar uma ou entrar (`entrou`). A recuperação de senha por e-mail ainda não está ligada.
+- O app só funciona com conta (versão 62). Quem usava sem conta leva os treinos do aparelho ao criar uma ou entrar (`entrou`). Trocar senha fica em Ajustes.
+- Recuperação de senha por código (`recu`, `codNovo`, função `recuperar`, já no ar): FALTA aplicar no banco a última parte do `banco/esquema.sql` (precisa da confirmação do dono) e depois pôr `codigo: true` no config.js. E-mail exigiria um serviço de envio contratado.
+- Exercício parado (`parado`, `parados`, versão 63): 3 treinos ou mais sem passar do melhor; aparece no treino e na aba Evolução.
 - Das seis ideias, entraram na versão 47: sugestão de carga (`suge`, `sugeH`; `poeSu` já preenche a última série, em laranja), gráfico por exercício (`graf`, `gfSec`), resumo ao terminar (`resumo`; desde a versão 57 traz a evolução do dia, `evoD`, que também abre a aba Evolução), recuperação muscular (`recup`) e peso do corpo (`pesoSec`, guardado em `state/peso`). O gráfico está em teste: o dono vai dizer se fica. A calculadora de anilhas ele não quis.
 - Testar um cadastro real do começo ao fim e o app em um iPhone.
 - Copiar os tempos de descanso de A, B e C para D, E e F: perguntado, sem resposta.
