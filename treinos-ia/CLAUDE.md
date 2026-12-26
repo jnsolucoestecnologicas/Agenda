@@ -36,9 +36,9 @@ Precisam de Python com Pillow e numpy, Node e, nos testes, Playwright com Chrome
 
 Toda mudança em `app.js`, `exercicios.js` ou `index.html` precisa subir a versão em `sw.js` e nos `?v=` do `index.html`.
 
-## Situação em 24/12/2026 (versão 58)
+## Situação em 24/12/2026 (versão 59)
 - Imagens masculinas: todas as das fichas atuais prontas.
-- Imagens femininas: 19 de 20. Falta Cadeira extensora unilateral.
+- Imagens femininas: as 20 da ficha estão prontas.
 - Descanso alterado em um exercício vale para todos os treinos e para as próximas vezes.
 
 ### Imagens que vale refazer

@@ -2312,3 +2312,4 @@ Object.assign(window.EXS['Supino inclinado com barra'],{fm:{i:'supino-inclinado-
 Object.assign(window.EXS['Rosca sentado com halteres'],{fm:{i:'rosca-sentado-fem',f:1,l:3,v:0,a:'',bg:'#161617'}});
 Object.assign(window.EXS['Panturrilha sentado'],{i:'panturrilha-sentado-seu',f:1,l:2,v:0,a:'',bg:'#0e1217'});
 Object.assign(window.EXS['Mesa flexora'],{fm:{i:'mesa-flexora-fem',f:1,l:3,v:0,a:'',bg:'#161616'}});
+Object.assign(window.EXS['Cadeira extensora unilateral'],{fm:{i:'extensora-unilateral-fem',f:1,l:3,v:0,a:'',bg:'#131313'}});
