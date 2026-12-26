@@ -9,7 +9,9 @@ try:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);g=b.new_context(viewport={'width':390,'height':844},service_workers='block').new_page();g.set_default_timeout(8000);g.on('pageerror',lambda e:print('ERR',e))
     g.route('**/app.js*',lambda r:r.fulfill(body=J,content_type='text/javascript'))
     g.goto('http://localhost:8123/#abc');g.wait_for_timeout(800)
-    for a in['semconta','obOk']:
+    if g.locator('[data-a=conta][data-v=novo]').count():
+        g.click('[data-a=conta][data-v=novo]');g.fill('#cn','Teste');g.fill('#ce','teste%d@teste.com'%time.time_ns());g.fill('#cs','teste-12345');g.click('.sx[data-v=m]');g.click('#cb');g.wait_for_selector('.ini',state='detached');g.wait_for_timeout(500)
+    for a in['obOk']:
         if g.locator(f'[data-a={a}]').count(): g.click(f'[data-a={a}]');g.wait_for_timeout(400)
     g.wait_for_timeout(3000)
     q="n=>[T.days().map(d=>d.ex.filter(e=>e.n==n).map(e=>d.n+'='+e.rest)).flat(),T.act()?.ex.filter(e=>e.n==n).map(e=>e.rest)]"
