@@ -48,8 +48,8 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-w
 .passo{flex:1;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.passo i{display:block;height:100%;background:var(--hot)}
 .ops{display:grid;gap:10px}.ops button{background:var(--pan);border-radius:20px;padding:16px 18px;min-height:76px;display:flex;align-items:center;gap:16px}.ops h3{font-size:18px}.ops img{width:82px;height:82px;object-fit:contain;flex:none;border-radius:16px}.ops [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--hot)}.ops.d{grid-template-columns:1fr 1fr}
 .inst{display:flex;align-items:center;gap:14px;background:var(--pan);border-radius:22px;padding:14px}.inst img{border-radius:13px}.inst .btn{padding:8px 16px}
-.ini{min-height:100dvh;display:flex;flex-direction:column}.ini .palco{flex:1;min-height:270px;background:var(--luz);padding:max(20px,env(safe-area-inset-top)) 10px 10px}.ini .palco .art{height:100%;min-height:240px}.ini .palco .art>img{-webkit-mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}.ini .wrap{width:100%;padding-top:24px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}.ini h1{font-size:33px}.marca{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;margin-bottom:16px}.marca img{border-radius:9px}main:has(.ini){padding-bottom:0}
-.erro{color:var(--hott);min-height:24px;margin:14px 0 8px;font-weight:500}a{color:var(--ink)}
+.ini{min-height:100dvh;display:flex;flex-direction:column}.ini .palco{flex:1;min-height:270px;position:relative;overflow:hidden;background:#131314}.ini .palco img{position:absolute;left:50%;top:50%;height:176%;width:auto;max-width:none;aspect-ratio:1;transform:translate(-56%,-50%)}.ini .palco:after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(#0000,var(--bg))}.ini .wrap{width:100%;padding-top:24px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}.ini h1{font-size:33px}.marca{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;margin-bottom:16px}.marca img{border-radius:9px}main:has(.ini){padding-bottom:0}
+.sxs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sx{display:block;padding:0;border-radius:18px;background:var(--pan);overflow:hidden;text-align:center;border:2px solid transparent}.sx span{display:block;height:112px;overflow:hidden}.sx img{display:block;width:100%;height:auto;margin-top:-22px}.sx b{display:block;padding:10px 0 12px;font-weight:600}.sx[aria-checked=true]{border-color:var(--hott)}.sx[aria-checked=true] b{color:var(--hott)}.erro{color:var(--hott);min-height:24px;margin:14px 0 8px;font-weight:500}a{color:var(--ink)}
 @media(prefers-reduced-motion:no-preference){.ent>*{animation:en .28s ease-out}@keyframes en{from{opacity:0;transform:translateY(8px)}}dialog[open]{animation:su .26s cubic-bezier(.2,.8,.2,1)}@keyframes su{from{transform:translateY(40px);opacity:0}}.btn,.ops button,.card{transition:transform .12s}.btn:active,.ops button:active{transform:scale(.97)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -113,10 +113,10 @@ pre{font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--pan);border-radi
 <div id="dock" hidden></div>
 <dialog id="dlg"><div class="in" id="dl"></div></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="config.js?v=60"></script>
-<script src="exercicios.js?v=60"></script>
-<script src="corpo.js?v=60"></script>
-<script src="app.js?v=60"></script>
+<script src="config.js?v=61"></script>
+<script src="exercicios.js?v=61"></script>
+<script src="corpo.js?v=61"></script>
+<script src="app.js?v=61"></script>
 <script>
 /* versão nova chega a todos os celulares: procura ao abrir e ao voltar para o app. Fora do treino, recarrega sozinho. No treino, só logo que a pessoa volta para o app e antes de ela tocar na tela; se já tocou, fica para a próxima volta */
 if('serviceWorker'in navigator){const sw=navigator.serviceWorker;let nova=false,tinha=!!sw.controller,toque=false,volta=Date.now();
