@@ -18,7 +18,7 @@ O repositório é público: nunca coloque aqui senhas, e-mails, dados pessoais o
 - `app.js`: telas e regras. `exercicios.js`: `window.EXS`, com todos os exercícios. `corpo.js`: mapa de músculos. `sw.js`: uso sem internet e atualização.
 - Dados no Supabase, tabela `registros` (`user_id, tipo, id, dados, apagado, atualizado`). `tipo='days'` são os treinos da ficha; `tipo='state'` guarda `active` (treino em andamento), `prefs` e `subs` (trocas só de hoje).
 - Aviso do fim do descanso: o app pede ao servidor (`banco/funcoes/descanso`), que envia pela Apple. O `sw.js` mede quanto cada aviso atrasou e o app adianta o próximo pedido (`avMede`, `carga:avadi`).
-- O app não troca de versão no meio de um treino. Fechar e abrir de novo atualiza sem perder as séries.
+- Troca de versão sozinha (`VOLTA`, `reabre` no app.js e o script do index.html): fora do treino, a qualquer hora; no treino, só logo ao voltar para o app e antes de tocar na tela. A tela volta ao mesmo ponto.
 - Existe também uma cópia como artefato no Claude, com as imagens em `pacotes/*.json` (`window.claude` indica esse modo). O `index.html` de lá é diferente: não envie o daqui por cima.
 
 ## Imagens dos exercícios
@@ -36,7 +36,7 @@ Precisam de Python com Pillow e numpy, Node e, nos testes, Playwright com Chrome
 
 Toda mudança em `app.js`, `exercicios.js` ou `index.html` precisa subir a versão em `sw.js` e nos `?v=` do `index.html`.
 
-## Situação em 24/12/2026 (versão 59)
+## Situação em 26/12/2026 (versão 60)
 - Imagens masculinas: todas as das fichas atuais prontas.
 - Imagens femininas: as 20 da ficha estão prontas.
 - Descanso alterado em um exercício vale para todos os treinos e para as próximas vezes.

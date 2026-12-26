@@ -113,16 +113,18 @@ pre{font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--pan);border-radi
 <div id="dock" hidden></div>
 <dialog id="dlg"><div class="in" id="dl"></div></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="config.js?v=59"></script>
-<script src="exercicios.js?v=59"></script>
-<script src="corpo.js?v=59"></script>
-<script src="app.js?v=59"></script>
+<script src="config.js?v=60"></script>
+<script src="exercicios.js?v=60"></script>
+<script src="corpo.js?v=60"></script>
+<script src="app.js?v=60"></script>
 <script>
-/* versão nova chega a todos os celulares: procura ao abrir e ao voltar para o app, e recarrega sozinho fora do treino */
-if('serviceWorker'in navigator){const sw=navigator.serviceWorker;let nova=false,tinha=!!sw.controller;
-const troca=()=>{if(nova&&!document.hidden&&!document.querySelector('.lc,dialog[open]')){nova=false;location.reload()}};
+/* versão nova chega a todos os celulares: procura ao abrir e ao voltar para o app. Fora do treino, recarrega sozinho. No treino, só logo que a pessoa volta para o app e antes de ela tocar na tela; se já tocou, fica para a próxima volta */
+if('serviceWorker'in navigator){const sw=navigator.serviceWorker;let nova=false,tinha=!!sw.controller,toque=false,volta=Date.now();
+const troca=()=>{const q=window.VOLTA;if(!nova||document.hidden||!q?.pode())return;if(document.querySelector('.lc')&&(toque||Date.now()-volta>2e4))return;nova=false;q.guarda();location.reload()};
+for(const t of['pointerdown','keydown','wheel'])addEventListener(t,()=>toque=true,{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){volta=Date.now();toque=false}});
 sw.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden){r.update().catch(()=>{});troca()}})).catch(()=>{});
-sw.addEventListener('controllerchange',()=>{if(tinha){nova=true;troca()}else tinha=true});setInterval(troca,5000)}
+sw.addEventListener('controllerchange',()=>{if(tinha){nova=true;troca()}else tinha=true});setInterval(troca,700)}
 </script>
 </body>
 </html>

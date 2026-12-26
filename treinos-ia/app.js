@@ -606,6 +606,9 @@ xn:v=>edSave(x=>{if(v.trim())x.n=v.trim()}),xg:v=>edSave(x=>x.g=v),xr:v=>edSave(
 sd:v=>{if(v){const s=clone(D.sessions[SE]);s.date=v;save('sessions',SE,s)}},hw:(v,e)=>hs(e,'w',v),hr:(v,e)=>hs(e,'r',v)};
 document.addEventListener('input',e=>{const f=N[e.target.dataset?.i];if(f)f(e.target.value,e.target)});
 document.addEventListener('focusin',e=>{const q=e.target.dataset||{};if(/^s[wr]$/.test(q.i||'')){cartao(e.target,+q.s);marca()}if(/^(sw|sr|hw|hr)$/.test(e.target.dataset?.i||''))setTimeout(()=>e.target.select?.(),0)});
-const hot=window.claude?.hot,go0=d=>{if(d&&d.V)V={...V,...d.V};boot()};
+/* troca de versão (index.html): só quando nada se perde, e a tela volta ao mesmo ponto. Sem a notificação, o som do descanso depende de um toque nesta página, então espera o descanso acabar */
+const VK='treinos:volta';window.VOLTA={pode:()=>!typing()&&!$('dlg').open&&!OR&&!SW&&!busy&&!ren&&!(act()?.rest?.end>Date.now()&&!notif()),guarda(){try{sessionStorage.setItem(VK,JSON.stringify({V,y:scrollY,h:Date.now()}))}catch{}}};
+function reabre(){let q;try{q=JSON.parse(sessionStorage.getItem(VK));sessionStorage.removeItem(VK)}catch{}if(!q||Date.now()-q.h>6e4||!mode)return;V={...V,...q.V};render();scrollTo(0,q.y);requestAnimationFrame(()=>scrollTo(0,q.y));toast('App atualizado.')}
+const hot=window.claude?.hot,go0=d=>{if(d&&d.V)V={...V,...d.V};boot();if(APP)reabre()};
 hot?.snapshot?.(()=>({V}));if(hot?.ready)hot.ready(go0);else go0(hot?.data);
 }
