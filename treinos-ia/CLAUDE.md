@@ -27,6 +27,7 @@ O repositório é público: nunca coloque aqui senhas, e-mails, dados pessoais o
 - Campos: `i` nome do arquivo, `f` quantidade, `l:2` imagem do personagem do dono, `bg` cor da borda.
 - `fm:{...,l:3}` é a versão feminina. Aparece quando `prefs.corpo=='f'` (Ajustes, "Quem mostra os exercícios"). Sem ela, aparece a masculina.
 - Alguns nomes da ficha são apelidos (`ALIAS` em `app.js`), e `NOME` diz qual nome antigo vira qual na tela. O dono escolheu: Puxada frontal, Voador (peck deck), Tríceps na polia com barra, Leg press 45° e Crossover na polia alta (original: Crossover na polia). Em `incluir_imagem.py` use o nome original.
+- Ao trocar uma imagem, use um nome de arquivo novo (`-seu2`): o celular guarda as antigas pelo nome.
 - Antes de incluir, veja vários quadros do GIF para confirmar exercício, pegada e músculo em vermelho.
 
 ## Ferramentas (`ferramentas/`)
@@ -38,13 +39,13 @@ Precisam de Python com Pillow e numpy, Node e, nos testes, Playwright com Chrome
 
 Toda mudança em `app.js`, `exercicios.js` ou `index.html` precisa subir a versão em `sw.js` e nos `?v=` do `index.html`.
 
-## Situação em 27/12/2026 (versão 75)
+## Situação em 27/12/2026 (versão 76)
 - Imagens masculinas: todas as das fichas atuais prontas.
 - Imagens femininas: as 20 da ficha estão prontas.
 - Descanso alterado em um exercício vale para todos os treinos e para as próximas vezes.
 
 ### Imagens que vale refazer
-- Masculinas: Tríceps com pegada supinada (palma para cima), Encolhimento por trás (braço esticado), Rosca alternada (vermelho no braço que sobe), Rosca martelo (sem vermelho), Flexora ajoelhado e Mesa flexora (vermelho na parte de trás da coxa), Cadeira abdutora (vermelho na lateral do glúteo).
+- Masculinas: Tríceps com pegada supinada (palma para cima), Encolhimento por trás (braço esticado), Rosca alternada (vermelho no braço que sobe), Flexora ajoelhado e Mesa flexora (vermelho na parte de trás da coxa), Cadeira abdutora (vermelho na lateral do glúteo).
 - Femininas: Supino reto (cabeça fora do banco), Cadeira extensora, Prancha e Corrida (vermelho).
 
 ### Combinado, ainda não feito
