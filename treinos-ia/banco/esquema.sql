@@ -105,3 +105,43 @@ language sql security definer set search_path = '' as $$
 $$;
 revoke all on function public.recuperacao_grava(uuid, text), public.recuperacao_busca(text), public.recuperacao_usa(uuid) from public, anon, authenticated;
 grant execute on function public.recuperacao_grava(uuid, text), public.recuperacao_busca(text), public.recuperacao_usa(uuid) to service_role;
+
+-- Batimentos enviados pelo app Atalhos do iPhone. Só a função "batimentos" (service_role) grava; cada pessoa lê os próprios.
+create table public.batimentos_chave (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  hash text not null unique,
+  criado timestamptz not null default now()
+);
+create table public.batimentos (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  quando timestamptz not null,
+  bpm smallint not null check (bpm between 25 and 250),
+  primary key (user_id, quando)
+);
+alter table public.batimentos_chave enable row level security;
+alter table public.batimentos enable row level security;
+revoke all on public.batimentos_chave, public.batimentos from public, anon, authenticated;
+grant select on public.batimentos to authenticated;
+create policy "ler os proprios batimentos" on public.batimentos for select to authenticated using ((select auth.uid()) = user_id);
+
+create function public.batimentos_nova_chave(p_user uuid, p_hash text) returns void
+language sql security definer set search_path = '' as $$
+  insert into public.batimentos_chave (user_id, hash) values (p_user, p_hash)
+  on conflict (user_id) do update set hash = excluded.hash, criado = now();
+$$;
+-- Devolve null se a chave não existe; senão, quantos batimentos foram gravados. Reenviar o mesmo treino não duplica.
+create function public.batimentos_grava(p_hash text, p_quando timestamptz[], p_bpm smallint[]) returns integer
+language plpgsql security definer set search_path = '' as $$
+declare u uuid; n integer;
+begin
+  select c.user_id into u from public.batimentos_chave c where c.hash = p_hash;
+  if u is null then return null; end if;
+  insert into public.batimentos (user_id, quando, bpm)
+    select distinct on (x.q) u, x.q, x.b from unnest(p_quando, p_bpm) as x(q, b)
+    where x.q is not null and x.b between 25 and 250 order by x.q
+  on conflict (user_id, quando) do update set bpm = excluded.bpm;
+  get diagnostics n = row_count;
+  return n;
+end $$;
+revoke all on function public.batimentos_nova_chave(uuid, text), public.batimentos_grava(text, timestamptz[], smallint[]) from public, anon, authenticated;
+grant execute on function public.batimentos_nova_chave(uuid, text), public.batimentos_grava(text, timestamptz[], smallint[]) to service_role;

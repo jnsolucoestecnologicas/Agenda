@@ -716,7 +716,7 @@ leveSim(){prf({leve:{a:hojeD(),b:dMais(hojeD(),6)}});toast('Semana leve ligada p
 semV(b){semDlg(b.dataset.v?+b.dataset.v:V.wk)},semG(b){SM={o:Math.min(0,SM.o+ +b.dataset.v),d:null,all:0};$('dl').innerHTML=semHtml();$('dlg').scrollTop=0},semDia(b){SM.d=+b.dataset.v;semR()},semAll(){SM.all=!SM.all;semR()},semN(){LS.set(semK(),semA());render()},semP(){LS.set(semK(),semA());render();semDlg(-1)},
 evDia(){const s=sess()[0];if(s)dlg(resumo(s,1))},
 finOk(){const a=act(),date=ymd(new Date(a.start)),ts=a.ex.flatMap(e=>e.sets.filter(s=>s.d).map(s=>s.t||0)),lt=Math.max(a.start,...ts),end=Date.now()-lt>18e5?lt:Date.now();
-  const ex=a.ex.map(e=>({k:e.k,n:e.n,g:e.g,u:e.u,sets:e.sets.filter(s=>s.d).map(s=>({w:s.w||0,r:s.r??0,wu:s.wu?1:0,...(s.dp?{dp:1}:{})})),...(e.cl?.length?{cl:e.cl.map(z=>({w:z.w||0,r:z.r??0,i:z.i}))}:{})})).filter(e=>e.sets.length),fez=new Set(ex.map(e=>e.k));
+  const ex=a.ex.map(e=>({k:e.k,n:e.n,g:e.g,u:e.u,sets:e.sets.filter(s=>s.d).map(s=>({w:s.w||0,r:s.r??0,wu:s.wu?1:0,...(s.dp?{dp:1}:{}),...(s.t?{t:s.t}:{})})),...(e.cl?.length?{cl:e.cl.map(z=>({w:z.w||0,r:z.r??0,i:z.i}))}:{})})).filter(e=>e.sets.length),fez=new Set(ex.map(e=>e.k));
   const s={p:P,dayId:a.dayId,name:a.name,date,start:a.start,end,ex,...(a.lv?{lv:1}:{}),...(a.ct?{ct:a.ct.f.map(o=>o.e.k).filter(k=>!fez.has(k))}:{})},rs=resumo(s);save('sessions',uid('s'),s);
   save('state','active'+P,null);V.t='hoje';render();scrollTo(0,0);
   dlg(rs)},
