@@ -145,3 +145,23 @@ begin
 end $$;
 revoke all on function public.batimentos_nova_chave(uuid, text), public.batimentos_grava(text, timestamptz[], smallint[]) from public, anon, authenticated;
 grant execute on function public.batimentos_nova_chave(uuid, text), public.batimentos_grava(text, timestamptz[], smallint[]) to service_role;
+
+-- Lembrete de treino. Só a função "lembrete" (service_role) lê e grava; hora nula = segue o costume da pessoa.
+create extension if not exists pg_cron;
+create table public.lembretes (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  ligado boolean not null default true,
+  hora smallint check (hora between 300 and 1290),
+  fuso text not null default 'America/Sao_Paulo',
+  ultimo date,
+  sub jsonb
+);
+alter table public.lembretes enable row level security;
+revoke all on public.lembretes from public, anon, authenticated;
+grant select, insert, update, delete on public.lembretes to service_role;
+select cron.schedule('lembrete-de-treino', '*/10 * * * *', $$
+  select net.http_post(
+    url := 'https://SEU-PROJETO.supabase.co/functions/v1/lembrete',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-interno', (select interno from public.aviso_chaves where id = 1)),
+    body := '{"acao":"rodar"}'::jsonb, timeout_milliseconds := 20000)
+$$);
