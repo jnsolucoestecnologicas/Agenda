@@ -111,6 +111,8 @@ pre{font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--pan);border-radi
 #app>.wrap{padding-top:max(env(safe-area-inset-top,0px),0px)}.lt{padding-top:calc(4px + env(safe-area-inset-top,0px))}#msg{padding-top:calc(10px + env(safe-area-inset-top,0px))}
 .avb{background:var(--pan);border-radius:20px;padding:16px;margin:10px 0 16px}.avb .sub{margin:6px 0 14px}.avb .row{gap:8px}
 .fei{display:none;position:absolute;inset:0;place-content:center;justify-items:center;gap:8px;color:#7fd99a;font-size:17px;font-weight:700;pointer-events:none}.fei i,.fet i{display:grid;place-items:center;border-radius:50%;background:#7fd99a;color:#0e2415}.fei i{width:72px;height:72px}.fei svg,.fet svg{fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}.fei svg{width:38px;height:38px}.fet{position:relative;flex:none;display:block}.fet i{position:absolute;inset:0;margin:auto;width:36px;height:36px}.fet svg{width:20px;height:20px}.fe .fei{display:grid}.lc.fe,.cx.fe{background:#131416}.lc.fe .lf{background:#0e0f11}.lf .art,.lf img,.cx .th{transition:opacity .25s}.lc.fe .lf .art,.lc.fe .lf>img{opacity:.35}.lc.fe .lb>*{opacity:.6}.cx.fe .th{opacity:.35}.cx.fe h3,.cx.fe .kg{opacity:.6}.feb{color:#7fd99a;font-weight:600}
+.seg3.q4{grid-template-columns:repeat(4,auto)}.seg3.q4 button{font-size:14px;padding:2px 4px}
+.ac{background:var(--pan);border-radius:22px;padding:16px;margin-top:12px}.ac h3{font-size:18px}.ac .sub{margin-top:0}.ac>p.sub{margin-top:8px}.acb{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden;margin-top:14px}.acg{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:14px}.acg>span{display:flex;align-items:center;gap:7px}.acg i{width:10px;height:10px;border-radius:3px;flex:none}.acg .sub{flex:1;font-size:14px}.acg b{white-space:nowrap}.acl{display:flex;align-items:center;width:100%;min-height:48px;margin:14px 0 -8px;padding-top:4px;border-top:1px solid var(--line);font-weight:600}.acl svg{width:20px;height:20px;fill:none;stroke:var(--sub);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.acv{display:block;width:100%;margin-top:16px;overflow:visible}.asg{padding:12px 0}.asg+.asg{border-top:1px solid var(--line)}.asg:last-child{padding-bottom:0}.asg .btn{min-height:44px}.asg p.sub{margin-top:6px;font-size:14px}
 </style>
 </head>
 <body>
@@ -120,10 +122,10 @@ pre{font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--pan);border-radi
 <div id="dock" hidden></div>
 <dialog id="dlg"><div class="in" id="dl"></div></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="config.js?v=74"></script>
-<script src="exercicios.js?v=74"></script>
-<script src="corpo.js?v=74"></script>
-<script src="app.js?v=74"></script>
+<script src="config.js?v=75"></script>
+<script src="exercicios.js?v=75"></script>
+<script src="corpo.js?v=75"></script>
+<script src="app.js?v=75"></script>
 <script>
 /* versão nova chega a todos os celulares: procura ao abrir e ao voltar para o app. Fora do treino, recarrega sozinho. No treino, só logo que a pessoa volta para o app e antes de ela tocar na tela; se já tocou, fica para a próxima volta */
 if('serviceWorker'in navigator){const sw=navigator.serviceWorker;let nova=false,tinha=!!sw.controller,toque=false,volta=Date.now();
