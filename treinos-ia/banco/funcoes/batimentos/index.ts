@@ -34,6 +34,8 @@ export async function atende(req: Request): Promise<Response> {
   if (cru.length > 3e6) return diz(413, 'São batimentos demais de uma vez. Escolha um período menor.');
   let b: Record<string, unknown>;
   try { b = JSON.parse(cru); } catch { return diz(400, 'O atalho enviou em um formato diferente. Confira o tipo do corpo: JSON.'); }
+  // aceita os nomes dos campos com maiúscula ou espaço sobrando
+  b = Object.fromEntries(Object.entries(b ?? {}).map(([k, v]) => [k.trim().toLowerCase(), v]));
   const url = Deno.env.get('SUPABASE_URL')!, key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
   const rpc = (f: string, a: unknown) =>
     fetch(`${url}/rest/v1/rpc/${f}`, { method: 'POST', headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: JSON.stringify(a) });
@@ -64,7 +66,10 @@ export async function atende(req: Request): Promise<Response> {
   if (!r.ok) return diz(500, 'Não deu certo agora. Tente de novo em instantes.');
   const n = await r.json();
   if (n === null) return diz(401, 'A chave do atalho está errada ou foi trocada.');
-  if (!H.length) return diz(200, 'Nenhum batimento chegou. Confira o período e se o Atalhos tem permissão no app Saúde.');
+  if (!H.length || !V.length) {
+    const campos = Object.keys(b).filter((k) => k !== 'chave').map((k) => k.slice(0, 20)).join(', ') || 'nenhum';
+    return diz(200, `Nenhum batimento chegou. Horários: ${H.length}. Valores: ${V.length}. Campos recebidos: ${campos}.`);
+  }
   if (H.length !== V.length) return diz(400, `Chegaram ${H.length} horários e ${V.length} batimentos. As duas listas precisam ter o mesmo tamanho.`);
   if (!q.length && !isNaN(hora(H[0]))) return diz(400, 'Os horários ou os valores estão fora do esperado. Confira o período escolhido no atalho.');
   if (!q.length) return diz(400, `Não entendi o horário "${H[0].slice(0, 40)}". Use a data no formato ISO 8601, com a hora.`);
