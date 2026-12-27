@@ -36,7 +36,7 @@ Precisam de Python com Pillow e numpy, Node e, nos testes, Playwright com Chrome
 
 Toda mudança em `app.js`, `exercicios.js` ou `index.html` precisa subir a versão em `sw.js` e nos `?v=` do `index.html`.
 
-## Situação em 26/12/2026 (versão 70)
+## Situação em 26/12/2026 (versão 71)
 - Imagens masculinas: todas as das fichas atuais prontas.
 - Imagens femininas: as 20 da ficha estão prontas.
 - Descanso alterado em um exercício vale para todos os treinos e para as próximas vezes.
@@ -51,7 +51,8 @@ Toda mudança em `app.js`, `exercicios.js` ou `index.html` precisa subir a vers�
 - Esqueci a senha (versão 65): código por e-mail (`tokDlg`, `/auth/v1/recover` e `/verify`). O envio sai do Gmail da empresa por SMTP com senha de app, configurado no painel do Supabase; o texto do e-mail fica em Authentication, Emails, Reset password e usa `{{ .Token }}`. A alternativa por código guardado (`recu`, `codNovo`, função `recuperar`) está pronta e desligada no config.js.
 - Painel da semana (`semD`, `semHtml`, `semCard`, versão 67): cartão no topo da aba Evolução e aviso na tela Hoje (`semAv`) quando a semana fecha.
 - Semana leve (`cansaco`, `notaT`, `alivia`, `leveCard`, versão 68): sugerida após 3 treinos fracos seguidos; regras no comentário do app.js.
-- Lista do dono, uma por vez, explicando e mostrando amostra antes: 1. Tenho pouco tempo (feito, versão 69); 2. meta de carga com previsão; 3. onde foi o tempo do treino (série, descanso, a mais); 4. estou com dor (aponta exercícios e oferece trocas); 5. lembrete inteligente; 6. calendário e marcos. Com os batimentos: 7. descanso sugerido por exercício; 8. batimentos no resumo do treino; 9. sinal a mais na semana leve. Ele deixou de lado por enquanto: desafio entre duas contas, aquecimento pronto, imagem para compartilhar, medidas do corpo.
+- Evolução em três partes (`V.ev`: `r` Resumo, `c` Calendário, `e` Exercícios, versão 71). Calendário (`calHtml`, `calDlg`) e marcos (`marcos`, `seguidas`, `mkHtml`, `mkNovos`, `mkGuarda`): regras no comentário do app.js. Não aumente o Resumo: ele pediu para não sobrecarregar.
+- Lista do dono, uma por vez, explicando e mostrando amostra antes: 1. Tenho pouco tempo (feito, versão 69); 2. meta de carga com previsão; 3. onde foi o tempo do treino (série, descanso, a mais); 4. estou com dor (aponta exercícios e oferece trocas); 5. lembrete inteligente; 6. calendário e marcos (feito, versão 71). Com os batimentos: 7. descanso sugerido por exercício; 8. batimentos no resumo do treino; 9. sinal a mais na semana leve. Ele deixou de lado por enquanto: desafio entre duas contas, aquecimento pronto, imagem para compartilhar, medidas do corpo.
 - Batimentos do Apple Watch (versão 70, em teste): o app Atalhos do iPhone lê o Saúde e envia para `banco/funcoes/batimentos`, com chave própria de cada pessoa; ficam na tabela `batimentos`. O treino salvo guarda em `t` a hora do ✓ de cada série, para cruzar os dois. Ainda não há tela: mostrar amostra antes.
 - Tenho pouco tempo (`encurta`, `corta`, `encolhe`, `desfazCurto`, `doDia`, `ritmo`, `tmDlg`, versão 69): encurta só o treino do dia, na tela Hoje (`state/curto`) ou no meio do treino (`active.ct`). O registro guarda `ct` (exercícios que ficaram de fora, com prioridade na próxima vez) e, no exercício, `cl` (séries tiradas), para a vez seguinte partir das séries completas.
 - Exercício parado (`parado`, `parados`, versão 63): 3 treinos ou mais sem passar do melhor; aparece no treino e na aba Evolução.
