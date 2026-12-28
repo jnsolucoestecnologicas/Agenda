@@ -4,7 +4,7 @@ const um=(v,l)=>{const k=Corpo.g+l;return`<svg class="cp" viewBox="${VB[k]}" ari
 window.Corpo={g:'m',svg:(v,lado)=>lado?um(v,lado):`<span class="cps" role="img" aria-label="Mapa dos músculos treinados">${um(v,'f')}${um(v,'c')}</span>`}}
 /* Boneco animado da tela Hoje: acende os músculos do treino. As imagens saem de ferramentas/boneco e ficam em boneco/.
    Cada vista (f frente, c costas, fp e cp com a coxa à mostra) tem: -corpo (cor), -campo (sentido da fibra | fibra | borda, lado a lado) e -musculos (uma coluna por músculo, na ordem de Boneco.M).
-   mostra(caixa, figs, url): figs=[{v,g:{músculo:força},s:escala}]; alterna entre elas a cada 6 s. Para sozinho fora da tela, com janela aberta ou app em segundo plano */
+   mostra(caixa, figs, url): figs=[{v,q:prefixo das imagens,g:{músculo:força},s:escala}]; alterna entre elas a cada 6 s. Para sozinho fora da tela, com janela aberta ou app em segundo plano */
 window.Boneco=(()=>{
 const M={f:['Peito','Ombros','Bíceps','Tríceps','Antebraço','Abdômen','Trapézio','Quadríceps','Panturrilha'],c:['Costas','Trapézio','Ombros','Tríceps','Antebraço','Glúteos','Posterior','Panturrilha']},T=6,BW=485,BH=1056,CX={f:243,c:249};
 const VS='attribute vec2 p;uniform vec4 r;uniform vec2 z;varying vec2 u;void main(){u=p;vec2 q=(r.xy+p*r.zw)/z*2.-1.;gl_Position=vec4(q.x,-q.y,0,1);}';
@@ -33,7 +33,7 @@ const img=async n=>{const s=await url(n);return new Promise((k,e)=>{const i=new 
 function sobe(s,f){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,f,f,gl.UNSIGNED_BYTE,s);for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);return t}
 const vista=v=>tex[v]||(tex[v]=Promise.all(['corpo','campo','musculos'].map(n=>img(v+'-'+n))).then(([b,c,m])=>({b:sobe(b,gl.RGBA),c:sobe(c,gl.LUMINANCE),m})).catch(e=>{delete tex[v];throw e}));
 const tela=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const d=c.getContext('2d',{willReadFrequently:true});d.fillRect(0,0,w,h);d.globalCompositeOperation='lighter';return[c,d]};
-async function monta(F){const V=await vista(F.v),n=M[F.v[0]],w=V.m.width/n.length,H=V.m.height,[c,d]=tela(w,H);
+async function monta(F){const V=await vista((F.q||'')+F.v),n=M[F.v[0]],w=V.m.width/n.length,H=V.m.height,[c,d]=tela(w,H);
   for(const k in F.g){const i=n.indexOf(k);if(i<0)continue;d.globalAlpha=F.g[k];d.drawImage(V.m,i*w,0,w,H,0,0,w,H)}
   let a=c;for(let s=2;s<=8;s*=2){const[e,f]=tela(Math.round(w/s),Math.round(H/s));f.drawImage(a,0,0,e.width,e.height);a=e}const[e,f]=tela(a.width,a.height);f.globalAlpha=.2;for(const[x,y]of[[0,0],[1,0],[-1,0],[0,1],[0,-1]])f.drawImage(a,x,y);
   const y=d.getImageData(0,0,w,H).data,L=[];for(let j=0;j<4000&&L.length<90;j++){const p=Math.floor((j*.6180339%1)*w),q=Math.floor((j*.7548776%1)*H);if(y[(q*w+p)*4]>150)L.push([p/w,q/H])}

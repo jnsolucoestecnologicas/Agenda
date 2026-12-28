@@ -95,7 +95,7 @@ async function boot(){
   if(APP){S=LS.get('carga:sessao');abre();mode='app';if(location.hash=='#abc'){if(!Object.keys(D.days).length)LS.set('carga:ficha',1);history.replaceState(null,'',location.pathname)}
     const h=new URLSearchParams(location.hash.slice(1));if(h.get('access_token')){try{sessao({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:+h.get('expires_in')||3600});const u=await api('/auth/v1/user');S.user={id:u.id,email:u.email,nome:u.user_metadata?.nome||''};LS.set('carga:sessao',S);abre();LS.set('carga:inicio',1);if(h.get('type')=='recovery')setTimeout(senhaDlg,300)}catch{S=null}history.replaceState(null,'',location.pathname)}
     else if(h.get('error_code')){history.replaceState(null,'',location.pathname);setTimeout(()=>toast('Este link expirou. Peça outro em Entrar.'),300)}
-    start();sync();navigator.serviceWorker?.ready.then(r=>setTimeout(()=>r.active?.postMessage({imgs:[...new Set(Object.values(EX).flatMap(e=>['m',1,2].slice(0,e.f+1).concat(e.v?['v']:[]).map(k=>`ex/${e.i}-${k}.webp`).concat(e.fm&&mulher()?['m',1].map(k=>`ex/${e.fm.i}-${k}.webp`):[]))),...Object.keys(window.MUS).map(m=>`mus/${m.replace(/_/g,'-')}.webp`),...(mulher()?[]:['f','c','fp','cp'].flatMap(v=>['corpo','campo','musculos'].map(k=>`boneco/${v}-${k}.webp`)))]}),4000)).catch(()=>{});navigator.storage?.persist?.().catch(()=>{});return}
+    start();sync();navigator.serviceWorker?.ready.then(r=>setTimeout(()=>r.active?.postMessage({imgs:[...new Set(Object.values(EX).flatMap(e=>['m',1,2].slice(0,e.f+1).concat(e.v?['v']:[]).map(k=>`ex/${e.i}-${k}.webp`).concat(e.fm&&mulher()?['m',1].map(k=>`ex/${e.fm.i}-${k}.webp`):[]))),...Object.keys(window.MUS).map(m=>`mus/${m.replace(/_/g,'-')}.webp`),...(mulher()?['mul-f','mul-c','mul-fp','mul-cp']:['f','c','fp','cp']).flatMap(v=>['corpo','campo','musculos'].map(k=>`boneco/${v}-${k}.webp`))]}),4000)).catch(()=>{});navigator.storage?.persist?.().catch(()=>{});return}
   let u=null;const c=window.claude;
   try{if(c&&c.use){c.use('downloads').then(d=>dw=d,()=>{});[db,u]=await Promise.all([c.use('db'),c.use('user')]);me=u&&await u.id()}}catch{}
   if(db&&me){pend=LS.get(pk())||{};listen()}else if($('ld'))$('ld').innerHTML='Entre na sua conta Claude para abrir seus treinos.'+RETRY}
@@ -230,15 +230,15 @@ function carga(e){const H=hist(e.k,2).map(h=>topo(work(h.e)));if(!H[0])return'<s
   return`<span class="kg num"><b>${fmt(H[0])}<small>kg</small></b>${d?`<i class="${bom?'bom':''}" aria-label="${d>0?'subiu':'desceu'} ${fmt(Math.abs(d))} kg desde o treino anterior">${d>0?'↑':'↓'} ${fmt(Math.abs(d))} kg</i>`:''}</span>`}
 /* corpo do cartão: acende os músculos do treino, de frente ou de costas conforme o que ele mais trabalha */
 function corpoDe(L){const g={};L.forEach(e=>g[e.g]=(g[e.g]||0)+e.s);const m=Math.max(1,...Object.values(g)),v={};for(const k in g)v[k]=.4+.6*g[k]/m;Corpo.g=pref().corpo||'m';return`<div class="hb">${Corpo.svg(v,(g.Costas||0)>(g.Peito||0)+(g['Quadríceps']||0)?'c':'f')}</div>`}
-/* boneco animado, no masculino: até 3 músculos principais do treino, e a panturrilha sempre que houver. Treino de perna mostra a coxa; nos outros, a panturrilha ganha uma vista de corpo inteiro */
+/* boneco animado: até 3 músculos principais do treino, e a panturrilha sempre que houver. Treino de perna mostra a coxa; nos outros, a panturrilha ganha uma vista de corpo inteiro */
 const PERNA=['Quadríceps','Posterior','Glúteos'],ATRAS=['Costas','Tríceps','Trapézio','Panturrilha','Posterior','Glúteos'];
-function bnPlano(L){const g={},M=Boneco.M;L.forEach(e=>{if(M.f.includes(e.g)||M.c.includes(e.g))g[e.g]=(g[e.g]||0)+(e.s||e.sets?.length||1)});const m=Math.max(1,...Object.values(g)),top=Object.keys(g).sort((a,b)=>g[b]-g[a]).filter(k=>g[k]>=m*.4).slice(0,3),pan=!!g.Panturrilha,nomes=pan&&!top.includes('Panturrilha')?[...top,'Panturrilha']:top;
+function bnPlano(L){const g={},M=Boneco.M;L.forEach(e=>{if(M.f.includes(e.g)||M.c.includes(e.g))g[e.g]=(g[e.g]||0)+(e.s||e.sets?.length||1)});const m=Math.max(1,...Object.values(g)),top=Object.keys(g).sort((a,b)=>g[b]-g[a]).filter(k=>g[k]>=m*(mulher()?.25:.4)).slice(0,mulher()?5:3),pan=!!g.Panturrilha,nomes=pan&&!top.includes('Panturrilha')?[...top,'Panturrilha']:top;
   const luz=(v,s)=>Object.fromEntries(nomes.filter(k=>M[v].includes(k)&&(s!=.455||k!='Panturrilha')).map(k=>[k,Math.round((.62+.38*Math.max(g[k]/m,.4))*100)/100])),p=ATRAS.includes(top[0])?'c':'f',o=p=='c'?'f':'c',outro=nomes.some(k=>k!='Panturrilha'&&!M[p].includes(k)||k=='Tríceps'&&o=='c'),A=[];
-  if(top.some(k=>PERNA.includes(k))||top[0]=='Panturrilha'){const s=pan?.27:.315;A.push({v:p+'p',g:luz(p),s});if(outro||pan&&p=='f')A.push({v:o+'p',g:luz(o),s})}
+  if(top.some(k=>PERNA.includes(k))||top[0]=='Panturrilha'){const s=.27;A.push({v:p+'p',g:luz(p),s});if(outro||pan&&p=='f')A.push({v:o+'p',g:luz(o),s})}
   else{A.push({v:p,g:luz(p,.455),s:.455});if(outro&&!(pan&&o=='c'))A.push({v:o,g:luz(o,.455),s:.455});if(pan)A.push({v:'c',g:luz('c'),s:.27})}
-  return{nomes,figs:A}}
+  return{nomes,figs:mulher()?A.map(x=>({...x,q:'mul-'})):A}}
 const bnUrl=async n=>{if(APP)return`boneco/${n}.webp`;pacote('boneco');for(let i=0;i<100&&!UI[n];i++)await new Promise(k=>setTimeout(k,100));if(!UI[n])throw 0;return UI[n]};
-const bnOk=()=>!mulher()&&!!window.Boneco&&Boneco.cria();
+const bnOk=()=>!!window.Boneco&&Boneco.cria();
 function bnHtml(L){const p=bnPlano(L);queueMicrotask(()=>{const c=$('bn');if(c)Boneco.mostra(c,p.figs,bnUrl)});return'<div class="ft" id="bn" aria-hidden="true"></div>'}
 /* recuperação: estimativa de 72 h para músculos grandes e 48 h para os menores, contada do último treino de cada um */
 function recup(){const G={};for(const s of sess()){if(Date.now()-s.start>12096e5)break;s.ex.forEach(e=>{if(e.g!='Cardio'&&work(e).length)G[e.g]=Math.max(G[e.g]||0,s.end||s.start)})}
