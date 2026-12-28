@@ -40,7 +40,7 @@ Precisam de Python com Pillow e numpy, Node e, nos testes, Playwright com Chrome
 
 Toda mudança em `app.js`, `exercicios.js` ou `index.html` precisa subir a versão em `sw.js` e nos `?v=` do `index.html`.
 
-## Situação em 28/12/2026 (versão 78)
+## Situação em 28/12/2026 (versão 79)
 - Imagens masculinas: todas as das fichas atuais prontas.
 - Imagens femininas: as 20 da ficha estão prontas.
 - Descanso alterado em um exercício vale para todos os treinos e para as próximas vezes.
@@ -61,6 +61,6 @@ Toda mudança em `app.js`, `exercicios.js` ou `index.html` precisa subir a vers�
 - Batimentos do Apple Watch (versão 70, em teste): o app Atalhos do iPhone lê o Saúde e envia para `banco/funcoes/batimentos`, com chave própria de cada pessoa; ficam na tabela `batimentos`. O treino salvo guarda em `t` a hora do ✓ de cada série, para cruzar os dois. Ainda não há tela: mostrar amostra antes.
 - Tenho pouco tempo (`encurta`, `corta`, `encolhe`, `desfazCurto`, `doDia`, `ritmo`, `tmDlg`, versão 69): encurta só o treino do dia, na tela Hoje (`state/curto`) ou no meio do treino (`active.ct`). O registro guarda `ct` (exercícios que ficaram de fora, com prioridade na próxima vez) e, no exercício, `cl` (séries tiradas), para a vez seguinte partir das séries completas.
 - Exercício parado (`parado`, `parados`, versão 63): 3 treinos ou mais sem passar do melhor; aparece no treino e na aba Evolução.
-- Das seis ideias, entraram na versão 47: sugestão de carga (`suge`, `sugeH`; `poeSu` já preenche a última série, em laranja), gráfico por exercício (`graf`, `gfSec`), resumo ao terminar (`resumo`; desde a versão 57 traz a evolução do dia, `evoD`, que também abre a aba Evolução), recuperação muscular (`recup`) e peso do corpo (`pesoSec`, guardado em `state/peso`). O gráfico está em teste: o dono vai dizer se fica. A calculadora de anilhas ele não quis.
+- Das seis ideias, entraram na versão 47: sugestão de carga (`suge`, `sugeH`; `poeSu`/`escada` já preenchem as séries, em laranja: desde a versão 79 a carga sobe em degraus parecidos até a sugerida, nunca de uma vez na última, e a cada ✓ o que falta se ajusta ao peso usado), gráfico por exercício (`graf`, `gfSec`), resumo ao terminar (`resumo`; desde a versão 57 traz a evolução do dia, `evoD`, que também abre a aba Evolução), recuperação muscular (`recup`) e peso do corpo (`pesoSec`, guardado em `state/peso`). O gráfico está em teste: o dono vai dizer se fica. A calculadora de anilhas ele não quis.
 - Testar um cadastro real do começo ao fim e o app em um iPhone.
 - Copiar os tempos de descanso de A, B e C para D, E e F: perguntado, sem resposta.
