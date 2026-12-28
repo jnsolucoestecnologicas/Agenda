@@ -606,9 +606,12 @@ function caderno(){let o='TREINOS IA\nCarga em kg × repetições\n';for(const q
 const mS=s=>s<60?s+'s':Math.floor(s/60)+'m'+String(s%60).padStart(2,'0'),
 exe=(e,z)=>e.u=='min'?(z.r||0)*60:e.u=='seg'?(z.r||0):Math.max(15,Math.min(90,(z.r||10)*3.5)),
 anL=s=>s.ex.flatMap(e=>e.sets.map(z=>({e,z,t:z.t}))),anO=s=>{const L=anL(s),T=L.filter(x=>x.t).sort((a,b)=>a.t-b.t);return T.length>2&&T.length>=L.length*.8?T:null};
+/* bi-set marcado com os dois ✓ juntos no fim: junto = mesma dupla; a série curta demais devolve o tempo que falta para a anterior */
+const anJ=(T,i)=>{const a=T[i-1],b=T[i];return!!a&&!!b&&a.e.k!=b.e.k&&b.t-a.t<exe(b.e,b.z)*600},
+anX=T=>{const o=[];let f=0;for(let i=T.length-1;i>=0;i--){const n=exe(T[i].e,T[i].z)+f;if(anJ(T,i)){const g=Math.max(0,(T[i].t-T[i-1].t)/1e3);o[i]=Math.min(g,n);f=n-o[i]}else{o[i]=n;f=0}}return o};
 function anTempo(s){const T=anO(s);if(!T)return null;if(T.filter((x,i)=>i&&x.t-T[i-1].t<12e3).length>T.length*.3)return{junto:1};
-  const q=[0,0,0,0],E={},R=[],mais=(k,n,v,e)=>{q[3]+=v;(E[k]=E[k]||{n,v:0,e}).v+=v};let a=null;
-  for(const x of T){const g=Math.max(0,(x.t-(a?a.t:s.start))/1e3),ex=Math.min(g,exe(x.e,x.z));let r=g-ex;q[0]+=ex;
+  const XX=anX(T),q=[0,0,0,0],E={},R=[],mais=(k,n,v,e)=>{q[3]+=v;(E[k]=E[k]||{n,v:0,e}).v+=v};let a=null,ii=0;
+  for(const x of T){const g=Math.max(0,(x.t-(a?a.t:s.start))/1e3),ex=Math.min(g,XX[ii++]);let r=g-ex;q[0]+=ex;
     if(!a){const v=Math.min(r,300);q[2]+=v;if(r>v)mais('_a','Antes da primeira série',r-v)}
     else{const p=a.z.p??dsc(a.e.k,pref().rest),d=Math.min(r,p),mm=a.e.k==x.e.k;if(mm&&!x.z.dp)R.push({k:x.e.k,p,a:r,de:a,x,ini:x.t-ex*1e3});q[1]+=d;r-=d;if(!mm){const v=Math.min(r,120);q[2]+=v;r-=v}if(r<=20)q[mm?1:2]+=r;else mais(a.e.k,a.e.n,r,a.e)}a=x}
   const f=Math.max(0,(s.end-a.t)/1e3),v=Math.min(f,180);q[2]+=v;if(f>v)mais('_f','Depois da última série',f-v);
@@ -618,12 +621,12 @@ function anTempo(s){const T=anO(s);if(!T)return null;if(T.filter((x,i)=>i&&x.t-T
 const anM=l=>l.length?l.reduce((n,x)=>n+x,0)/l.length:null;
 function anBat(s,B){const D0=B.filter(x=>x.t>=s.start&&x.t<=s.end);if(D0.length<20)return null;const v=(a,b)=>B.filter(x=>x.t>=a&&x.t<=b).map(x=>x.b),mx=l=>l.length?Math.max(...l):0,C=[],n=Math.ceil((s.end-s.start)/3e4),e={},q=[],r=[],o=D0.map(x=>x.b).sort((a,b)=>a-b),bs=o[Math.floor(o.length*.1)],T=anO(s),W=anTempo(s);
   let j=0;for(let i=0;i<n;i++){const l=[];while(j<D0.length&&D0[j].t<s.start+(i+1)*3e4)l.push(D0[j++].b);C.push(l.length?Math.round(anM(l)):0)}
-  if(T&&W&&!W.junto){T.forEach(x=>{const m=mx(v(x.t-exe(x.e,x.z)*1e3-5e3,x.t+2e4));if(m>(e[x.e.k]||0))e[x.e.k]=m});
+  if(T&&W&&!W.junto){const XX=anX(T);T.forEach((x,i)=>{let a=i,z=i;while(anJ(T,a))a--;while(anJ(T,z+1))z++;const m=mx(v(T[a].t-XX[a]*1e3-5e3,T[z].t+2e4));if(m>(e[x.e.k]||0))e[x.e.k]=m});
     W.R.forEach(y=>{if(y.a<40)return;const t=y.de.t,pk=mx(v(t-1e4,t+15e3)),at=anM(v(y.ini-8e3,y.ini+4e3)),s6=y.a>=60?anM(v(t+55e3,t+65e3)):null;if(!pk)return;if(s6)q.push(pk-s6);if(at&&pk-bs>=15)r.push([y.k,y.p,Math.round(y.a),Math.round((pk-at)/(pk-bs)*100)/100,(y.x.z.w||0)==(y.de.z.w||0)?(y.de.z.r||0)-(y.x.z.r||0):0])})}
-  q.sort((a,b)=>a-b);return{m:Math.round(anM(o)),x:o.at(-1),c:C,...(Object.keys(e).length?{e}:{}),...(q.length>4?{q:Math.round(q[q.length>>1])}:{}),...(r.length?{r}:{})}}
+  q.sort((a,b)=>a-b);return{v:2,m:Math.round(anM(o)),x:o.at(-1),c:C,...(Object.keys(e).length?{e}:{}),...(q.length>4?{q:Math.round(q[q.length>>1])}:{}),...(r.length?{r}:{})}}
 /* busca os batimentos do treino; só guarda quando vieram até perto do fim, ou depois de um dia */
-const hbS={};let hbU=0,hbN=0;
-async function hbBusca(s){if(!APP||!S||S.fim||!NUVEM||s.hb||hbS[s.id]=='b')return;const era=hbS[s.id],dono=S.user.id;hbS[s.id]='b';let st='o';
+const hbS={},hbV=s=>s.hb?.v==2;let hbU=0,hbN=0;
+async function hbBusca(s){if(!APP||!S||S.fim||!NUVEM||hbV(s)||hbS[s.id]=='b')return;const era=hbS[s.id],dono=S.user.id;hbS[s.id]='b';let st='o';
   try{const B=[],q='/rest/v1/batimentos?select=quando,bpm&order=quando&limit=1000&quando=gte.'+encodeURIComponent(new Date(s.start).toISOString())+'&quando=lte.'+encodeURIComponent(new Date(s.end+9e4).toISOString())+'&offset=';
     for(;;){const l=await api(q+B.length);l.forEach(x=>B.push({t:Date.parse(x.quando),b:x.bpm}));if(l.length<1000)break}
     if(S?.user.id!=dono)return;const velho=Date.now()-s.end>864e5,h=B.length&&(velho||B.at(-1).t>s.end-3e5)?anBat(s,B):null;
@@ -631,9 +634,9 @@ async function hbBusca(s){if(!APP||!S||S.fim||!NUVEM||s.hb||hbS[s.id]=='b')retur
     st=velho?'v':'e';if(!B.length&&LS.get('carga:bat')!=dono){if((await api('/rest/v1/batimentos?select=quando&limit=1')).length)LS.set('carga:bat',dono);else st='s'}}
   catch(e){st='o'}finally{if(hbS[s.id]=='b'){hbS[s.id]=st;if(st!=era&&V.t=='evo'&&V.ev=='a')soft()}}}
 /* ao abrir o app, completa sozinho os treinos dos últimos 14 dias que ainda esperam batimentos */
-async function hbTudo(){if(document.hidden||!APP||!S||S.fim||Date.now()-hbU<3e5)return;hbU=Date.now();for(const s of sess().filter(s=>!s.hb&&Date.now()-s.end<12096e5&&hbS[s.id]!='v').slice(0,6)){await hbBusca(s);if(hbS[s.id]=='s'||hbS[s.id]=='o')break}}
+async function hbTudo(){if(document.hidden||!APP||!S||S.fim||Date.now()-hbU<3e5)return;hbU=Date.now();for(const s of sess().filter(s=>!hbV(s)&&Date.now()-s.end<12096e5&&hbS[s.id]!='v').slice(0,6)){await hbBusca(s);if(hbS[s.id]=='s'||hbS[s.id]=='o')break}}
 const anLista=()=>sess().filter((s,i)=>!i||s.hb||anO(s));
-setInterval(()=>{if(document.hidden||V.t!='evo'||V.ev!='a')return;const s=anLista()[V.an||0];if(s&&!s.hb&&/[eo]/.test(hbS[s.id]||''))hbBusca(s)},2e4);
+setInterval(()=>{if(document.hidden||V.t!='evo'||V.ev!='a')return;const s=anLista()[V.an||0];if(s&&!hbV(s)&&/[eo]/.test(hbS[s.id]||''))hbBusca(s)},2e4);
 document.addEventListener('visibilitychange',()=>setTimeout(hbTudo,3e3));setTimeout(hbTudo,6e3);
 /* descanso sugerido: 3 treinos com batimentos naquele exercício. Sobe 30 s se o coração ainda está alto e as repetições caem; desce 15 s se ele recupera antes da hora */
 function anSug(){const o=[],v={},H=sess().filter(s=>s.hb?.r&&!s.lv);days().forEach(d=>d.ex.forEach(e=>{if(v[e.k]||e.u!='reps'||!e.rest)return;v[e.k]=1;
@@ -642,16 +645,16 @@ function anSug(){const o=[],v={},H=sess().filter(s=>s.hb?.r&&!s.lv);days().forEa
   else if(e.rest-15>=(COMP.test(e.n)?75:45)&&f(x=>x[3]>=.6&&x[4]<2)>=.8)o.push({e,r:e.rest-15,d:'Você recupera antes do tempo acabar.'})}));return o}
 const AC=[['Séries','#f6f5f2'],['Descanso','#93b4ff'],['Troca','#6d727b'],['A mais','#ff8560']],anMn=v=>v<60?Math.round(v)+' s':Math.round(v/60)+' min',ouE=l=>l.join(', ').replace(/, ([^,]*)$/,' e $1');
 function anCurva(s){const c=s.hb.c,W=318,H=96,k=c.filter(Boolean),lo=Math.floor((Math.min(...k)-5)/10)*10,hi=Math.max(Math.ceil((s.hb.x+2)/10)*10,lo+40),X=i=>30+i*(W-30)/Math.max(1,c.length-1),Y=v=>H-(v-lo)/(hi-lo)*H,ps=(hi-lo)>75?30:20,g=[];for(let v=Math.ceil((lo+4)/ps)*ps;v<hi;v+=ps)g.push(v);
-  let d='',f=0;c.forEach((v,i)=>{if(!v){f=0;return}d+=(f?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);f=1});const t=anTop(s),T=t&&anL(s).filter(x=>x.e.k==t.k&&x.t),a=T?.length?Math.max(s.start,Math.min(...T.map(x=>x.t-exe(x.e,x.z)*1e3))):0,b=a&&Math.min(s.end,Math.max(...T.map(x=>x.t))+2e4),P=t=>30+(t-s.start)/(s.end-s.start)*(W-30);
+  let d='',f=0;c.forEach((v,i)=>{if(!v){f=0;return}d+=(f?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);f=1});const t=anTops(s).sort((a,b)=>a.e.sets.length-b.e.sets.length)[0],T=t&&anL(s).filter(x=>x.e.k==t.k&&x.t),a=T?.length?Math.max(s.start,Math.min(...T.map(x=>x.t-exe(x.e,x.z)*1e3))):0,b=a&&Math.min(s.end,Math.max(...T.map(x=>x.t))+2e4),P=t=>30+(t-s.start)/(s.end-s.start)*(W-30);
   return`<svg class="acv" viewBox="0 0 ${W} ${H}" role="img" aria-label="Batimentos durante o treino: média ${s.hb.m}, máximo ${s.hb.x}">${g.map(v=>`<path d="M30 ${Y(v)}H${W}" stroke="var(--line)"/><text x="0" y="${Y(v)+4}" font-size="11" fill="var(--sub)">${v}</text>`).join('')}${a?`<rect x="${P(a)}" y="0" width="${Math.max(4,P(b)-P(a))}" height="${H}" rx="7" fill="#ff6b88" opacity=".18"/>`:''}<path d="${d}" fill="none" stroke="#ff6b88" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
-const anRk=s=>s.ex.filter(e=>s.hb?.e?.[e.k]).map(e=>({k:e.k,e,v:s.hb.e[e.k]})).sort((a,b)=>b.v-a.v),anTop=s=>anRk(s)[0];
+const anRk=s=>s.ex.filter(e=>s.hb?.e?.[e.k]).map(e=>({k:e.k,e,v:s.hb.e[e.k]})).sort((a,b)=>b.v-a.v),anTop=s=>anRk(s)[0],anTops=s=>{const l=anRk(s);return l.filter(x=>x.v==l[0].v).slice(0,2)};
 function anFrase(s,t){const o=[];if(t&&!t.junto){const m=t.q[3],l=t.E.filter(x=>x.v>=60).slice(0,2).map(x=>x.e?esc(x.n):x.n.toLowerCase());o.push(m>=3?`Dos ${t.N} minutos, <b>${m} foram além do descanso</b>${l.length?`, mais em: ${ouE(l)}`:''}.`:`Você seguiu bem o descanso: ${m?`só ${pl(m,'minuto','minutos')} a mais`:'nada a mais'}.`)}
   if(s.hb){const c=s.hb.c.filter(Boolean),n=Math.floor(c.length/3),d=n>3?anM(c.slice(-n))-anM(c.slice(0,n)):0;o.push(`Seu coração ${d>=5?'subiu ao longo do treino':d<=-5?'foi baixando ao longo do treino':'ficou estável durante o treino'}${s.hb.q>0?` e caiu ${s.hb.q} batimentos a cada minuto parado`:''}.`)}return o.join(' ')}
 function anHtml(){const L=anLista(),i=Math.min(V.an||0,L.length-1),s=L[i];if(!s)return'<h2 style="margin-top:26px">Sua análise começa no próximo treino</h2><p class="sub" style="margin-top:8px">Ela mostra para onde foi o tempo: séries, descanso, troca de aparelho e o que passou.</p>';
-  const t=anTempo(s),st=hbS[s.id],G=i?[]:anSug(),lk=(a,x)=>`<button class="acl" data-a="${a}"><span class="grow">${x}</span>${IC.r}</button>`,x=pd(s.date);if(!s.hb&&!st)setTimeout(()=>hbBusca(s));const fr=anFrase(s,t);
+  const t=anTempo(s),st=hbS[s.id],G=i?[]:anSug(),lk=(a,x)=>`<button class="acl" data-a="${a}"><span class="grow">${x}</span>${IC.r}</button>`,x=pd(s.date);if(!hbV(s)&&!st)setTimeout(()=>hbBusca(s));const fr=anFrase(s,t);
   return`<div class="row" style="margin-top:22px"><span class="grow"><h2>${esc(s.name)}</h2><span class="sub">${['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'][wd(x)]}, ${dm(x)} · ${dur(s.end-s.start)}</span></span><button class="ic" data-a="anG" data-v="-1" ${i<L.length-1?'':'disabled'} aria-label="Treino anterior">${IC.l}</button><button class="ic" style="margin-left:-12px" data-a="anG" data-v="1" ${i?'':'disabled'} aria-label="Próximo treino">${IC.r}</button></div>${fr?`<p style="margin-top:14px">${fr}</p>`:''}
   <div class="ac"><div class="row"><h3 class="grow">Tempo</h3>${t&&!t.junto&&t.q[3]?`<b style="color:var(--hott)">${t.q[3]} min a mais</b>`:''}</div>${!t?'<p class="sub">Este treino foi feito antes de o app guardar a hora de cada série. No próximo, o tempo aparece aqui.</p>':t.junto?'<p class="sub">Muitas séries foram marcadas juntas, então não dá para separar o tempo deste treino.</p>':`<div class="acb">${t.q.map((v,j)=>v?`<i style="flex:${v};background:${AC[j][1]}"></i>`:'').join('')}</div><div class="acg">${t.q.map((v,j)=>`<span><i style="background:${AC[j][1]}"></i><span class="sub">${AC[j][0]}</span><b class="num">${v} min</b></span>`).join('')}</div>${t.E.length?lk('anX','Onde passou do descanso'):''}`}</div>
-  ${s.hb?`<div class="ac"><div class="row"><h3 class="grow">Coração</h3><span class="sub">média <b style="color:var(--ink)">${s.hb.m}</b> · máx. <b style="color:var(--ink)">${s.hb.x}</b></span></div>${anCurva(s)}${anTop(s)?`<p class="sub">Subiu mais em <b style="color:#ff6b88">${esc(anTop(s).e.n)}</b>.</p>${lk('anC','Batimento de cada exercício')}`:''}</div>`
+  ${s.hb?`<div class="ac"><div class="row"><h3 class="grow">Coração</h3><span class="sub">média <b style="color:var(--ink)">${s.hb.m}</b> · máx. <b style="color:var(--ink)">${s.hb.x}</b></span></div>${anCurva(s)}${anTop(s)?`<p class="sub">Subiu mais em ${anTops(s).map(x=>`<b style="color:#ff6b88">${esc(x.e.n)}</b>`).join(' e ')}.</p>${lk('anC','Batimento de cada exercício')}`:''}</div>`
   :!APP||!S||st=='s'||!st||st=='b'&&LS.get('carga:bat')!=S.user.id?'':`<div class="ac"><h3>Coração</h3><p class="sub">${st=='v'?'Os batimentos deste treino não chegaram.':st=='o'&&navigator.onLine===false?'Sem internet para buscar os batimentos.':'Esperando os batimentos do relógio. A análise se completa sozinha quando eles chegarem.'}</p></div>`}
   ${G.length?`<div class="ac"><h3>Descanso sugerido</h3>${G.map((g,j)=>`<div class="dsg"><div class="row"><span class="grow"><b>${esc(g.e.n)}</b><b class="num" style="display:block"><span style="color:var(--sub)">${mS(g.e.rest)}</span> → <span style="color:#93b4ff">${mS(g.r)}</span></b></span><button class="btn pri" data-a="anU" data-i="${j}">Usar</button></div><p class="sub">${g.d}</p></div>`).join('')}</div>`:''}`}
 const anAt=()=>anLista()[V.an||0];
