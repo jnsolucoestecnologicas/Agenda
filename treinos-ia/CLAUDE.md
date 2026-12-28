@@ -20,6 +20,7 @@ O repositório é público: nunca coloque aqui senhas, e-mails, dados pessoais o
 - Aviso do fim do descanso: o app pede ao servidor (`banco/funcoes/descanso`), que envia pela Apple. O `sw.js` mede quanto cada aviso atrasou e o app adianta o próximo pedido (`avMede`, `carga:avadi`).
 - Lembrete de treino: o banco chama `banco/funcoes/lembrete` a cada 10 minutos (pg_cron `lembrete-de-treino`); a decisão fica toda em `regra.ts` (sem rede, dá para simular). No app: `lbConf`, `lbLiga`, `lbCampo`, `carga:lemb`. Tabela `lembretes`. Pedido com `x-interno` e `{acao:'rodar',simula:true,em}` só mostra o que faria.
 - Análise (4ª aba da Evolução, versão 75): `anTempo` divide a duração em série (estimada pelas repetições), descanso previsto, troca e a mais, pela hora do ✓ (`t`) e pelo descanso previsto depois dele (`p`, guardado em cada série). `hbBusca`/`hbTudo` leem os batimentos da própria conta e guardam o resumo no treino (`hb`: m média, x máximo, q queda em 1 min, c curva a cada 30 s, e máximo por exercício, r recuperação por descanso), só quando chegaram até perto do fim. `anSug` sugere descanso com 3 treinos do exercício. A tela Treino feito não muda, a pedido do dono.
+- Boneco animado da tela Hoje (versão 77, só no masculino): `bnPlano` escolhe os músculos e as vistas, `window.Boneco` (fim de `corpo.js`, WebGL) desenha. Imagens em `boneco/`, feitas por `ferramentas/boneco/` a partir de `original.webp`. Panturrilha entra sempre que o treino tiver. Treino de perna usa as vistas `fp`/`cp`, com a coxa à mostra. Sem WebGL, ou no feminino, aparece o mapa antigo (`corpoDe`). Se trocar as imagens, mude também o nome dos arquivos, porque o celular guarda por nome. No artefato, vão em `pacotes/boneco.json`. O dono pediu para fazer igual com a personagem feminina quando mandar a imagem de frente e costas.
 - Troca de versão sozinha (`VOLTA`, `reabre` no app.js e o script do index.html): fora do treino, a qualquer hora; no treino, só logo ao voltar para o app e antes de tocar na tela. A tela volta ao mesmo ponto.
 - Existe também uma cópia como artefato no Claude, com as imagens em `pacotes/*.json` (`window.claude` indica esse modo). O `index.html` de lá é diferente: não envie o daqui por cima.
 
@@ -39,7 +40,7 @@ Precisam de Python com Pillow e numpy, Node e, nos testes, Playwright com Chrome
 
 Toda mudança em `app.js`, `exercicios.js` ou `index.html` precisa subir a versão em `sw.js` e nos `?v=` do `index.html`.
 
-## Situação em 27/12/2026 (versão 76)
+## Situação em 28/12/2026 (versão 77)
 - Imagens masculinas: todas as das fichas atuais prontas.
 - Imagens femininas: as 20 da ficha estão prontas.
 - Descanso alterado em um exercício vale para todos os treinos e para as próximas vezes.
