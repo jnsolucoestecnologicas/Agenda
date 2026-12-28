@@ -40,7 +40,7 @@ Precisam de Python com Pillow e numpy, Node e, nos testes, Playwright com Chrome
 
 Toda mudança em `app.js`, `exercicios.js` ou `index.html` precisa subir a versão em `sw.js` e nos `?v=` do `index.html`.
 
-## Situação em 28/12/2026 (versão 84)
+## Situação em 28/12/2026 (versão 85)
 - Imagens masculinas: todas as das fichas atuais prontas.
 - Imagens femininas: as 20 da ficha estão prontas.
 - Descanso alterado em um exercício vale para todos os treinos e para as próximas vezes.

@@ -1903,6 +1903,7 @@ window.EXS = {
  "rectus_abdominis"
 ]
 },
+ "Caminhada interna": {"g": "Cardio", "q": "Máquina", "p": ["Suba com a esteira parada e comece devagar.", "Caminhe com o tronco ereto, passos naturais e o olhar à frente.", "Nos minutos finais, reduza a velocidade aos poucos."], "x": "Apoiar o peso do corpo nas barras.", "i": "caminhada-interna-seu", "f": 1, "m": ["quadriceps", "gastrocnemius"], "n": ["gluteus_maximus", "hamstrings", "soleus"]},
  "Caminhada inclinada": {
  "g": "Cardio",
  "q": "Máquina",
@@ -1924,7 +1925,7 @@ window.EXS = {
  "soleus"
 ]
 },
- "Corrida na esteira": {
+ "Corrida interna": {
  "g": "Cardio",
  "q": "Máquina",
  "p": [
@@ -1946,7 +1947,7 @@ window.EXS = {
  "soleus"
 ]
 },
- "Bicicleta": {
+ "Bicicleta interna": {
  "g": "Cardio",
  "q": "Máquina",
  "p": [
@@ -2272,7 +2273,7 @@ Object.assign(window.EXS['Leg press unilateral'],{i:'leg-unilateral-seu',f:1,l:2
 Object.assign(window.EXS['Crucifixo inverso na máquina'],{i:'crucifixo-inverso-seu',f:1,l:2,v:0,a:'',bg:'#141414'});
 Object.assign(window.EXS['Supino reto com barra'],{i:'supino-reto-seu',f:1,l:2,v:0,a:'',bg:'#141313'});
 Object.assign(window.EXS['Prancha'],{i:'prancha-seu',f:1,l:2,v:0,a:'',bg:'#141313'});
-Object.assign(window.EXS['Corrida na esteira'],{i:'corrida-esteira-seu',f:1,l:2,v:0,a:'',bg:'#161615'});
+Object.assign(window.EXS['Corrida interna'],{i:'corrida-esteira-seu',f:1,l:2,v:0,a:'',bg:'#161615'});
 Object.assign(window.EXS['Extensão lombar'],{i:'extensao-lombar-seu',f:1,l:2,v:0,a:'',bg:'#141313'});
 Object.assign(window.EXS['Agachamento sumô'],{i:'agachamento-sumo-seu',f:1,l:2,v:0,a:'',bg:'#131313'});
 Object.assign(window.EXS['Afundo com halteres'],{i:'afundo-halteres-seu',f:1,l:2,v:0,a:'',bg:'#131313'});
@@ -2298,7 +2299,7 @@ Object.assign(window.EXS['Afundo com halteres'],{fm:{i:'afundo-halteres-fem',f:1
 Object.assign(window.EXS['Agachamento sumô'],{fm:{i:'agachamento-sumo-fem',f:1,l:3,v:0,a:'',bg:'#0b0b0b'}});
 Object.assign(window.EXS['Supino reto com barra'],{fm:{i:'supino-reto-fem',f:1,l:3,v:0,a:'',bg:'#0e0f0e'}});
 Object.assign(window.EXS['Prancha'],{fm:{i:'prancha-fem',f:1,l:3,v:0,a:'',bg:'#0b0b0b'}});
-Object.assign(window.EXS['Corrida na esteira'],{fm:{i:'corrida-esteira-fem',f:1,l:3,v:0,a:'',bg:'#050505'}});
+Object.assign(window.EXS['Corrida interna'],{fm:{i:'corrida-esteira-fem',f:1,l:3,v:0,a:'',bg:'#050505'}});
 Object.assign(window.EXS['Cadeira extensora'],{fm:{i:'cadeira-extensora-fem',f:1,l:3,v:0,a:'',bg:'#0b0b0b'}});
 Object.assign(window.EXS['Extensão lombar'],{fm:{i:'extensao-lombar-fem',f:1,l:3,v:0,a:'',bg:'#090807'}});
 Object.assign(window.EXS['Crucifixo inverso na máquina'],{fm:{i:'crucifixo-inverso-fem',f:1,l:3,v:0,a:'',bg:'#131210'}});
@@ -2313,3 +2314,5 @@ Object.assign(window.EXS['Rosca sentado com halteres'],{fm:{i:'rosca-sentado-fem
 Object.assign(window.EXS['Panturrilha sentado'],{i:'panturrilha-sentado-seu',f:1,l:2,v:0,a:'',bg:'#0e1217'});
 Object.assign(window.EXS['Mesa flexora'],{fm:{i:'mesa-flexora-fem',f:1,l:3,v:0,a:'',bg:'#161616'}});
 Object.assign(window.EXS['Cadeira extensora unilateral'],{fm:{i:'extensora-unilateral-fem',f:1,l:3,v:0,a:'',bg:'#131313'}});
+Object.assign(window.EXS['Caminhada interna'],{i:'caminhada-interna-seu',f:1,l:2,v:0,a:'',bg:'#131313'});
+Object.assign(window.EXS['Bicicleta interna'],{i:'bicicleta-interna-seu',f:1,l:2,v:0,a:'',bg:'#35312c'});
