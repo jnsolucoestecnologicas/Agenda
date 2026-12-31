@@ -40,12 +40,12 @@ Precisam de Python com Pillow e numpy, Node e, nos testes, Playwright com Chrome
 
 Toda mudança em `app.js`, `exercicios.js` ou `index.html` precisa subir a versão em `sw.js` e nos `?v=` do `index.html`.
 
-## Situação em 31/12/2026 (versão 89)
+## Situação em 31/12/2026 (versão 90)
 - Imagens masculinas: todas as das fichas atuais prontas.
 - Imagens femininas: 21 prontas (Cadeira adutora entrou na 88). Faltam, das que ela usa: Cadeira abdutora, Glúteo na polia (coice), Desenvolvimento com halteres, Elevação lateral sentado, Crucifixo inverso. Masculinas que faltam: Rosca inversa, Stiff com barra.
 - Como fazer GIF novo sem inventar personagem (testado em 31/12/2026): o dono usa o Gemini no iPhone. Mandar 1 quadro da personagem e 1 quadro do aparelho (tirados dos GIFs do app) e pedir para trocar só a pessoa, mantendo rosto, roupa, aparelho, academia e câmera. O vídeo copia a pegada e a posição da foto, então a foto precisa estar certa antes de animar. Conferir quadro a quadro: pegada, vermelho, rosto e aparelho. Skill não gera imagem; o navegador da nuvem não abre o Gemini.
 - Descanso alterado em um exercício vale para todos os treinos e para as próximas vezes.
-- Descanso do bi-set (versão 89): média dos dois mais 30 s (`bsRest`). O ajuste pelo coração (`descBi`) só pode aumentar esse tempo, nunca diminuir.
+- Descanso do bi-set (versão 90, regra do dono): média dos tempos já ajustados pelo coração de cada exercício (`descAj`) mais 30 s (`descBi`, `bsRest`). O coração não mexe nesse total, e esforço medido em bi-set não entra no ajuste individual (`descBase`).
 
 ### Imagens que vale refazer
 - Masculinas: Tríceps com pegada supinada (palma para cima), Encolhimento por trás (braço esticado), Rosca alternada (vermelho no braço que sobe), Flexora ajoelhado e Mesa flexora (vermelho na parte de trás da coxa), Cadeira abdutora (vermelho na lateral do glúteo).

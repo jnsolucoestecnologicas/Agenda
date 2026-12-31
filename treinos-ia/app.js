@@ -673,7 +673,7 @@ function anGr(s){const E=anE(s),lg=anLg(E),o={};E.forEach(e=>(o[e.c]=o[e.c]||{L:
     g.id=id.reduce((n,x)=>n+x,0);g.rec=anMd(L.map(e=>e.r??9e3));if(g.rec>999)g.rec=null;g.par=anMd(P.map(e=>e.par));
     g.cai=L.map((e,j)=>({a:e,b:L[j+1]})).find(q=>q.b&&q.a.m&&ok(q.a)&&q.a.w==q.b.w&&q.a.q-q.b.q>=3);g.v=P.length&&nao.length>=P.length/2?'mais':g.cai?'musc':id.length&&anMd(id)>=40?'antes':'ok';
     const r=descDe(a.k);g.cur=par2?bsRest({rest:r},{rest:descDe(b.k)}):r;if(g.v=='mais')g.ruim=[...nao].sort((x,y)=>y.com-x.com)[0];
-    if(a.u=='reps'&&g.cur){const u=g.X.at(-1),N=(L.length>2?L:P.length?P:L).map(e=>{const c=descCor(u,e.w,g.cur);return par2&&c?Math.max(c,g.cur):c}).filter(Boolean);if(N.length)g.nx=[Math.min(...N),Math.max(...N)]}
+    if(a.u=='reps'&&g.cur){const N=(L.length>2?L:P.length?P:L).map(e=>{if(!par2)return descCor(a,e.w,g.cur);const x=descDe(b.k);return bsRest({rest:descCor(a,null,r)??r},{rest:descCor(b,e.w,x)??x})}).filter(Boolean);if(N.length)g.nx=[Math.min(...N),Math.max(...N)]}
     return g}).filter(Boolean)}
 function anTx(g){const t=x=>`<b>${mD(x)}</b>`,l=g.L.filter(e=>e.r!=null),a=l[0],b=l.at(-1);
   const px=!g.nx?'':g.nx[1]-g.nx[0]<10?`No próximo treino, o descanso já vem em ${t(g.nx[1])}.`:`No próximo treino, o descanso já vem de ${t(g.nx[0])} a ${t(g.nx[1])}, conforme o peso.`;
@@ -802,11 +802,12 @@ const restDe=(x,i)=>{const d=pref().d2?.[x.k];return d&&x.rest&&i+1>=d.i?Math.ma
    Nunca abaixo de 60 s, ou 90 s nos compostos, a não ser que a pessoa já use menos que isso; no máximo 3 min. c = recomeçou sem ter ficado pronto: se foi assim em metade das pausas, ou se as repetições caíram 3 ou mais no último treino (cai), o tempo marcado não diminui */
 /* a conta se corrige sozinha (versão 83): a previsão mistura o que o exercício mostrou com o jeito geral da pessoa. Quanto confiar em cada um (a) e se separa por carga (g) são escolhidos
    testando nos próprios treinos já medidos: com 3 ou mais, prevê cada um só pelos anteriores. Voltar cedo demais pesa 1,5 vez */
+/* esforço de bi-set fica fora: é o cansaço de dois exercícios, e o bi-set já soma 30 s à média dos tempos de cada um */
 let DC={k:null,m:{}};
 const dQ=l=>{const o=[...l].sort((a,b)=>a-b),i=(o.length-1)*.6,f=Math.floor(i);return o[f]+((o[f+1]??o[f])-o[f])*(i-f)};
 function dEst(O,k,w,a,g){if(!O.length)return null;const l=O.filter(x=>x.K.includes(k)),p=g&&w?l.filter(x=>x.w&&Math.abs(x.w-w)<=w*.12):[],q=p.length?p:l,G=dQ(O.map(x=>x.v));if(!q.length)return{v:G,q};const c=q.length/(q.length+a);return{v:c*dQ(q.map(x=>x.v))+(1-c)*G,q}}
 function descBase(){const H=sess().filter(s=>s.hb?.v==3&&s.hb.g&&!s.lv).slice(0,10),q=H.map(s=>s.id+s.end+s.hb.m).join();if(DC.k==q)return DC;
-  const T=H.map(s=>{const E=anE(s),lg=anLg(E);return E.map(x=>{const v=x.r!=null?x.r-lg:x.m?x.par-lg+30:null;return v==null?null:{K:x.K,v:Math.max(0,v),w:x.w,c:x.r==null}}).filter(Boolean)}),
+  const T=H.map(s=>{const E=anE(s),lg=anLg(E);return E.map(x=>{if(x.K.length>1)return null;const v=x.r!=null?x.r-lg:x.m?x.par-lg+30:null;return v==null?null:{K:x.K,v:Math.max(0,v),w:x.w,c:x.r==null}}).filter(Boolean)}),
     ant=(i,k)=>{const o=T.slice(i),c=o.filter(l=>l.some(x=>x.K.includes(k))).slice(0,3);return[...new Set([...c,...o.slice(0,3)])].flat()};
   let b={a:4,g:1,e:1e9};if(T.flat().length>7)for(const g of[1,0])for(const a of[1,2,4,8,16]){let e=0,n=0;T.forEach((l,i)=>{if(T.length>2&&i>T.length-2)return;l.forEach(x=>{if(x.c)return;const k=x.K.at(-1),O=T.length>2?ant(i+1,k):T.flat().filter(y=>y!=x),z=dEst(O,k,x.w,a,g);if(!z)return;const d=x.v-z.v;e+=d>0?d*1.5:-d;n++})});if(n&&e/n<b.e-.3)b={a,g,e:e/n}}
   const cai={};H.forEach(s=>{const v={};anE(s).forEach(x=>x.K.forEach(k=>{const u=v[k];if(u&&u.w==x.w&&u.q-x.q>=3)u.cai=1;v[k]={w:x.w,q:x.q,cai:u?.cai}}));for(const k in v)if(!(k in cai))cai[k]=!!v[k].cai});
@@ -815,10 +816,12 @@ const descMed=k=>descBase().O(k).filter(x=>x.K.includes(k));
 function descCor(e,w,R){if(!R||e.u!='reps'||pref().semCor)return null;const B=descBase(),O=B.O(e.k);if(O.filter(x=>x.K.includes(e.k)).length<2)return null;const z=dEst(O,e.k,w,B.b.a,B.b.g),m=B.cai[e.k]||z.q.filter(x=>x.c).length>=z.q.length/2?Math.max(z.v,R):z.v,f=COMP.test(e.n)?90:60;return Math.min(180,Math.round(Math.max(m,Math.min(f,R))/5)*5)}
 /* depois do treino: o descanso automático (pc) comparado com o que o coração mostrou. Certo = até 20 s de diferença */
 function descNota(s){const E=anE(s),lg=anLg(E),d=[];E.forEach(x=>{const z=s.ex.find(e=>e.k==x.K.at(-1))?.sets[x.n-1];if(!z?.pc||!z.p||x.r==null&&!x.m)return;const v=x.r!=null?x.r-lg:Math.max(z.p,x.par-lg)+30,n=v-z.p;d.push(n<0&&z.p<=90?0:n)});if(d.length<4)return null;return{n:d.length,ok:d.filter(x=>Math.abs(x)<=20).length,falta:d.filter(x=>x>20).length,sobra:d.filter(x=>x<-20).length}}
-/* no bi-set o coração só aumenta o descanso: nunca menos que a média dos dois mais 30 s */
-const descBi=(x,w,R,par)=>{const C=descCor(x,w,R);return par&&C!=null&&C<=R?null:C};
+/* o tempo de um exercício já ajustado pelo coração, ou o marcado */
+const descAj=(x,w,R)=>act()?.lv?R:descCor(x,w,R)??R;
+/* bi-set: média dos tempos ajustados dos dois exercícios mais 30 s, e o coração não mexe mais nesse total */
+const descBi=(x,y,i)=>bsRest({rest:descAj(x,x.sets?.[i]?.w,restDe(x,i))},{rest:descAj(y,y.sets?.[i]?.w,restDe(y,i))});
 /* o descanso que vale depois da série i */
-const descVale=(x,i)=>{const a=act(),n=a?.ex.indexOf(x)??-1,y=n<0?null:a.ex[n-1]?.bs?a.ex[n-1]:x.bs?a.ex[n+1]:null,par=!!y?.sets[i],R=par?bsRest(y,x):restDe(x,i);return a?.lv?R:descBi(x,x.sets?.[i]?.w,R,par)??R};
+const descVale=(x,i)=>{const a=act(),n=a?.ex.indexOf(x)??-1,y=n<0?null:a.ex[n-1]?.bs?a.ex[n-1]:x.bs?a.ex[n+1]:null;return y?.sets[i]?descBi(y,x,i):descAj(x,x.sets?.[i]?.w,restDe(x,i))};
 /* ---------- janelas ---------- */
 let pick=null;
 function dlg(h){$('dlg').className='';$('dl').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
@@ -996,7 +999,7 @@ exHoje(){const{d,i}=TR;if(!d)return muda(null);const e=D.days[d].ex[i],old=pulo(
 exSemana(){TR.sc='s';muda(null)},
 ordFim(){ordFim()},
 tiraEx(){exclui('',V.i)},
-mDesc(){const e=act().ex[V.i];ED={live:1};folha('Descanso',esc(e.n),`<div class="step" style="margin-top:18px"><button data-a="xD" data-d="-1" aria-label="Diminuir descanso">−</button><output id="xd">${e.rest?mmss(e.rest):'sem'}</output><button data-a="xD" data-d="1" aria-label="Aumentar descanso">+</button></div><div class="chips" style="margin:12px 0">${[45,60,90,120,180].map(v=>`<button data-a="xDs" data-v="${v}" style="flex:1;padding:0" aria-pressed="${e.rest==v}">${mmss(v)}</button>`).join('')}</div><p class="sub">${!pref().semCor&&descMed(e.k).length>1?`Neste exercício, o app ajusta o tempo pelo seu coração: agora, ${mD(descVale(e,V.s))}. Dá para desligar em Ajustes.`:'Fica salvo para as próximas vezes, em todos os treinos com este exercício.'}</p>`,'Pronto')},
+mDesc(){const e=act().ex[V.i];ED={live:1};folha('Descanso',esc(e.n),`<div class="step" style="margin-top:18px"><button data-a="xD" data-d="-1" aria-label="Diminuir descanso">−</button><output id="xd">${e.rest?mmss(e.rest):'sem'}</output><button data-a="xD" data-d="1" aria-label="Aumentar descanso">+</button></div><div class="chips" style="margin:12px 0">${[45,60,90,120,180].map(v=>`<button data-a="xDs" data-v="${v}" style="flex:1;padding:0" aria-pressed="${e.rest==v}">${mmss(v)}</button>`).join('')}</div><p class="sub">${!pref().semCor&&descMed(e.k).length>1?`Neste exercício, o app ajusta o tempo pelo seu coração: agora, ${mD(descAj(e,e.sets[V.s]?.w,restDe(e,V.s)))}. Dá para desligar em Ajustes.`:'Fica salvo para as próximas vezes, em todos os treinos com este exercício.'}</p>`,'Pronto')},
 ck(b){if(b?.dataset.s!=null)V.s=+b.dataset.s;arm();let nx=null;const a0=act();if(a0.ex.every(x=>x.sets.every(z=>z.d))&&!a0.ex[V.i].sets[V.s].d)return finDlg(1);
   let sem=0,fz=null;
   eA((a,x)=>{const s=x.sets[V.s];s.d=s.d?0:1;a.rest=null;if(!s.d)return;s.t=Date.now();if(s.r==null)s.r=faixa(x)[0];x.pu=0;fz=recorde(x,s);if(!a.lv)escada(x);
@@ -1004,7 +1007,7 @@ ck(b){if(b?.dataset.s!=null)V.s=+b.dataset.s;arm();let nx=null;const a0=act();if
     if(x.bs&&ps&&pend1(ps)){nx=[V.i+1,ps.sets.findIndex(z=>!z.d),1];sem=1}
     else if(pr?.bs&&pend1(pr))nx=[V.i-1,pr.sets.findIndex(z=>!z.d),1];
     else if(j>=0){nx=[V.i,j];if(x.sets[j].dp)sem=1}else{const ord=a.ex.map((_,i)=>(V.i+1+i)%a.ex.length).filter(i=>pend1(a.ex[i])),o=ord.find(i=>a.ex[i].pu)??ord[0];if(o!=null)nx=[o,a.ex[o].sets.findIndex(z=>!z.d)]}
-    if(nx)a.at=a.ex[nx[0]].k;const pz=pr?.bs?pr:x.bs?ps:null,par=!!pz?.sets[V.s]?.d,R=par?bsRest(pz,x):restDe(x,V.s),C=a.lv?null:descBi(x,s.w,R,par),q=C??R;if(nx&&q&&!sem)a.rest={end:Date.now()+q*1e3,tot:q,...(C!=null?{cor:1}:{})};s.p=a.rest?q:0;if(a.rest&&C!=null)s.pc=1;else delete s.pc},1);if(fz)festa(fz);
+    if(nx)a.at=a.ex[nx[0]].k;const pz=pr?.bs?pr:x.bs?ps:null,par=!!pz?.sets[V.s]?.d,R=par?descBi(pz,x,V.s):restDe(x,V.s),C=a.lv||par?null:descCor(x,s.w,R),q=C??R;if(nx&&q&&!sem)a.rest={end:Date.now()+q*1e3,tot:q,...(C!=null?{cor:1}:{})};s.p=a.rest?q:0;if(a.rest&&C!=null)s.pc=1;else delete s.pc},1);if(fz)festa(fz);
   if(nx){const mv=nx[0]!=V.i,bi=mv&&nx[2];[V.i,V.s]=nx;render();if(bi)vaiSerie();else if(mv)vai()}else{render();if(act().ex.every(x=>x.sets.every(z=>z.d)))finDlg(1)}},
 addSet(){eA((a,x)=>{const l=x.sets.at(-1);x.sets.push({w:l.w,r:l.r,d:0,wu:0})})},delSet(){eA((a,x)=>{x.sets.pop();escada(x)})},
 outro(e){if(e.dataset.v==null)TR=null;outroDlg(e.dataset.v)},subst(e){const n=e.dataset.v;muda(mkEx(n,EX[n].g))},
