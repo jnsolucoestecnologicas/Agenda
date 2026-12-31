@@ -40,11 +40,12 @@ Precisam de Python com Pillow e numpy, Node e, nos testes, Playwright com Chrome
 
 Toda mudança em `app.js`, `exercicios.js` ou `index.html` precisa subir a versão em `sw.js` e nos `?v=` do `index.html`.
 
-## Situação em 31/12/2026 (versão 91)
+## Situação em 31/12/2026 (versão 92)
 - Imagens masculinas: todas as das fichas atuais prontas.
 - Imagens femininas: 21 prontas (Cadeira adutora entrou na 88). Faltam, das que ela usa: Cadeira abdutora, Glúteo na polia (coice), Desenvolvimento com halteres, Elevação lateral sentado, Crucifixo inverso. Masculinas que faltam: Rosca inversa, Stiff com barra.
 - Como fazer GIF novo sem inventar personagem (testado em 31/12/2026): o dono usa o Gemini no iPhone. Mandar 1 quadro da personagem e 1 quadro do aparelho (tirados dos GIFs do app) e pedir para trocar só a pessoa, mantendo rosto, roupa, aparelho, academia e câmera. O vídeo copia a pegada e a posição da foto, então a foto precisa estar certa antes de animar. Conferir quadro a quadro: pegada, vermelho, rosto e aparelho. Skill não gera imagem; o navegador da nuvem não abre o Gemini.
 - Descanso alterado em um exercício vale para todos os treinos e para as próximas vezes.
+- Análise por exercício (versão 92, pedido do dono: bem mais detalhada): `anCard` (cartão: força contra a última vez, pico por série, parou, ficou pronto, próximo treino) e `anExDlg` (página: curva, série a série, força, evolução, frases de `anFala`, faixas). Funciona sem batimentos (`anGs`). Bi-set com os dois ✓ seguidos não conta mais como "marcou tudo junto" (`anTempo`). Os batimentos chegam sozinhos 1 min depois do fim (confirmado no servidor em 31/12); o botão Buscar batimentos só aparece depois de 30 min sem eles.
 - Imagem de exercício que só existe para um dos dois (homem `-seu`, mulher `fm`) aparece para ambos até a outra ser feita (`usaF`, versão 91). O nome do arquivo masculino precisa terminar em `-seu`.
 - Descanso do bi-set (versão 90, regra do dono): média dos tempos já ajustados pelo coração de cada exercício (`descAj`) mais 30 s (`descBi`, `bsRest`). O coração não mexe nesse total, e esforço medido em bi-set não entra no ajuste individual (`descBase`).
 
