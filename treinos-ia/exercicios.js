@@ -2319,3 +2319,4 @@ Object.assign(window.EXS['Bicicleta interna'],{i:'bicicleta-interna-seu',f:1,l:2
 Object.assign(window.EXS['Cadeira adutora'],{fm:{i:'cadeira-adutora-fem',f:1,l:3,v:0,a:'',bg:'#151312'}});
 Object.assign(window.EXS['Rosca inversa'],{i:'rosca-inversa-seu',f:1,l:2,v:0,a:'',bg:'#0f0f0f'});
 Object.assign(window.EXS['Tríceps na polia com corda'],{i:'triceps-corda-seu',f:1,l:2,v:0,a:'',bg:'#1a1a1a'});
+Object.assign(window.EXS['Glúteo na polia (coice)'],{fm:{i:'gluteo-polia-fem',f:1,l:3,v:0,a:'',bg:'#1b1b19'}});
