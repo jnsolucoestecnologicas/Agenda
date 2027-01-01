@@ -2317,3 +2317,4 @@ Object.assign(window.EXS['Cadeira extensora unilateral'],{fm:{i:'extensora-unila
 Object.assign(window.EXS['Caminhada interna'],{i:'caminhada-interna-seu',f:1,l:2,v:0,a:'',bg:'#131313'});
 Object.assign(window.EXS['Bicicleta interna'],{i:'bicicleta-interna-seu',f:1,l:2,v:0,a:'',bg:'#35312c'});
 Object.assign(window.EXS['Cadeira adutora'],{fm:{i:'cadeira-adutora-fem',f:1,l:3,v:0,a:'',bg:'#151312'}});
+Object.assign(window.EXS['Rosca inversa'],{i:'rosca-inversa-seu',f:1,l:2,v:0,a:'',bg:'#0f0f0f'});
