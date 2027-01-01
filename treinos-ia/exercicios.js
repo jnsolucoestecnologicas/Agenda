@@ -2321,3 +2321,4 @@ Object.assign(window.EXS['Rosca inversa'],{i:'rosca-inversa-seu',f:1,l:2,v:0,a:'
 Object.assign(window.EXS['Tríceps na polia com corda'],{i:'triceps-corda-seu',f:1,l:2,v:0,a:'',bg:'#1a1a1a'});
 Object.assign(window.EXS['Glúteo na polia (coice)'],{fm:{i:'gluteo-polia-fem',f:1,l:3,v:0,a:'',bg:'#1b1b19'}});
 Object.assign(window.EXS['Elevação lateral sentado'],{fm:{i:'elevacao-sentado-fem',f:1,l:3,v:0,a:'',bg:'#141413'}});
+Object.assign(window.EXS['Desenvolvimento com halteres'],{fm:{i:'desenvolvimento-halteres-fem',f:1,l:3,v:0,a:'',bg:'#0c0b0a'}});
