@@ -2330,3 +2330,6 @@ Object.assign(window.EXS['Stiff com barra'],{i:'stiff-barra-seu',f:1,l:2,v:0,a:'
 Object.assign(window.EXS['Elevação frontal'],{i:'elevacao-frontal-seu',f:1,l:2,v:0,a:'',bg:'#11100e'});
 Object.assign(window.EXS['Elevação pélvica com barra'],{fm:{i:'elevacao-pelvica-fem',f:1,l:3,v:0,a:'',bg:'#1d1915'}});
 Object.assign(window.EXS['Agachamento no Smith'],{fm:{i:'agachamento-smith-fem',f:1,l:3,v:0,a:'',bg:'#13120f'}});
+Object.assign(window.EXS['Barra fixa'],{i:'barra-fixa-seu',f:1,l:2,v:0,a:'',bg:'#141414'});
+Object.assign(window.EXS['Supino inclinado com halteres'],{i:'supino-inclinado-halteres-seu',f:1,l:2,v:0,a:'',bg:'#131313'});
+Object.assign(window.EXS['Passada'],{fm:{i:'passada-fem',f:1,l:3,v:0,a:'',bg:'#090909'}});
