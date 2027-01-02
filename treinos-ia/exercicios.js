@@ -2324,3 +2324,9 @@ Object.assign(window.EXS['Elevação lateral sentado'],{fm:{i:'elevacao-sentado-
 Object.assign(window.EXS['Desenvolvimento com halteres'],{fm:{i:'desenvolvimento-halteres-fem',f:1,l:3,v:0,a:'',bg:'#0c0b0a'}});
 Object.assign(window.EXS['Crucifixo inverso'],{fm:{i:'crucifixo-halteres-fem',f:1,l:3,v:0,a:'',bg:'#181414'}});
 Object.assign(window.EXS['Cadeira abdutora'],{fm:{i:'cadeira-abdutora-fem',f:1,l:3,v:0,a:'',bg:'#231615'}});
+Object.assign(window.EXS['Supino reto com halteres'],{i:'supino-halteres-seu',f:1,l:2,v:0,a:'',bg:'#121110'});
+Object.assign(window.EXS['Remada curvada com barra'],{i:'remada-curvada-seu',f:1,l:2,v:0,a:'',bg:'#111110'});
+Object.assign(window.EXS['Stiff com barra'],{i:'stiff-barra-seu',f:1,l:2,v:0,a:'',bg:'#0b0b09'});
+Object.assign(window.EXS['Elevação frontal'],{i:'elevacao-frontal-seu',f:1,l:2,v:0,a:'',bg:'#11100e'});
+Object.assign(window.EXS['Elevação pélvica com barra'],{fm:{i:'elevacao-pelvica-fem',f:1,l:3,v:0,a:'',bg:'#1d1915'}});
+Object.assign(window.EXS['Agachamento no Smith'],{fm:{i:'agachamento-smith-fem',f:1,l:3,v:0,a:'',bg:'#13120f'}});
