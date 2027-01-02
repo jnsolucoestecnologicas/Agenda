@@ -2323,3 +2323,4 @@ Object.assign(window.EXS['Glúteo na polia (coice)'],{fm:{i:'gluteo-polia-fem',f
 Object.assign(window.EXS['Elevação lateral sentado'],{fm:{i:'elevacao-sentado-fem',f:1,l:3,v:0,a:'',bg:'#141413'}});
 Object.assign(window.EXS['Desenvolvimento com halteres'],{fm:{i:'desenvolvimento-halteres-fem',f:1,l:3,v:0,a:'',bg:'#0c0b0a'}});
 Object.assign(window.EXS['Crucifixo inverso'],{fm:{i:'crucifixo-halteres-fem',f:1,l:3,v:0,a:'',bg:'#181414'}});
+Object.assign(window.EXS['Cadeira abdutora'],{fm:{i:'cadeira-abdutora-fem',f:1,l:3,v:0,a:'',bg:'#231615'}});
